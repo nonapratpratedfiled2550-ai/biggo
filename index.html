@@ -2565,6 +2565,7 @@ $$;`;
       const state = {
         supabase: null,
         sbConnected: false,
+        sbDiag: { authOk: false, dbOk: false, errors: [] },
         authUid: null,
 
         currentView: 'landing',
@@ -2755,8 +2756,8 @@ $$;`;
          SUPABASE CLIENT & ANONYMOUS AUTHENTICATION
          ======================================================================== */
       function getSavedSupabaseCreds() {
-        const url = DEFAULT_SUPABASE_URL || localStorage.getItem(LOCAL_PREFS.SB_URL) || '';
-        const key = DEFAULT_SUPABASE_PUBLISHABLE_KEY || localStorage.getItem(LOCAL_PREFS.SB_KEY) || '';
+        const url = localStorage.getItem(LOCAL_PREFS.SB_URL) || DEFAULT_SUPABASE_URL || '';
+        const key = localStorage.getItem(LOCAL_PREFS.SB_KEY) || DEFAULT_SUPABASE_PUBLISHABLE_KEY || '';
         return { url: url.trim(), key: key.trim() };
       }
 
@@ -2769,6 +2770,7 @@ $$;`;
 
         if (!url || !key || typeof window.supabase === 'undefined') {
           state.sbConnected = false;
+          state.sbDiag = { authOk: false, dbOk: false, errors: ['ยังไม่ได้กรอก Project URL หรือ Publishable Key'] };
           pill.textContent = 'Supabase: ยังไม่ตั้งค่า';
           pill.className = 'pill pill-yellow';
           if (bTitle) bTitle.textContent = 'ยังไม่ได้ตั้งค่า Supabase URL และ Publishable Key';
@@ -2783,22 +2785,26 @@ $$;`;
           });
 
           const missingSteps = [];
+          let authOk = false;
+          let dbOk = false;
 
           // 1. Check Anonymous Auth
           const { data: sessionData } = await state.supabase.auth.getSession();
           if (sessionData?.session?.user) {
             state.authUid = sessionData.session.user.id;
+            authOk = true;
           } else {
             const { data: anonData, error: anonErr } = await state.supabase.auth.signInAnonymously();
             if (anonErr) {
               const msg = String(anonErr.message || anonErr.code || '');
               if (msg.includes('anonymous') || anonErr.status === 422) {
-                missingSteps.push('เปิดใช้งาน Anonymous Sign-Ins (Supabase > Authentication > Providers > Anonymous)');
+                missingSteps.push('เปิด "Allow anonymous sign-ins" (Supabase > Authentication > Sign In / Providers)');
               } else {
                 missingSteps.push('Anonymous Auth: ' + msg);
               }
             } else {
               state.authUid = anonData.user.id;
+              authOk = true;
             }
           }
 
@@ -2807,11 +2813,15 @@ $$;`;
           if (pingErr) {
             const pMsg = String(pingErr.message || pingErr.code || '');
             if (pMsg.includes('chants') || pingErr.code === 'PGRST205' || pingErr.code === '42P01') {
-              missingSteps.push('รัน SQL Setup ใน Supabase > SQL Editor เพื่อสร้างตารางและฟังก์ชันเกม');
+              missingSteps.push('รันสคริปต์ SQL Setup ใน Supabase > SQL Editor เพื่อสร้างตารางเกม');
             } else {
               missingSteps.push('Database: ' + pMsg);
             }
+          } else {
+            dbOk = true;
           }
+
+          state.sbDiag = { authOk, dbOk, errors: missingSteps };
 
           if (missingSteps.length > 0) {
             state.sbConnected = false;
@@ -2831,6 +2841,7 @@ $$;`;
         } catch (err) {
           console.error('Supabase init error:', err);
           state.sbConnected = false;
+          state.sbDiag = { authOk: false, dbOk: false, errors: [err?.message || 'เชื่อมต่อไม่สำเร็จ'] };
           pill.textContent = 'Supabase: เชื่อมต่อไม่สำเร็จ';
           pill.className = 'pill pill-danger';
           if (bTitle) bTitle.textContent = 'ไม่สามารถเชื่อมต่อ Supabase ได้';
@@ -2840,9 +2851,23 @@ $$;`;
         }
       }
 
+      function renderSupabaseDiagHTML() {
+        const d = state.sbDiag || { authOk: false, dbOk: false, errors: [] };
+        return `
+          <div class="alert-banner ${state.sbConnected ? 'ok' : 'warn'}" style="margin-bottom:14px; display:block;">
+            <strong class="font-head">${state.sbConnected ? 'เชื่อมต่อ Supabase สำเร็จพร้อมใช้งาน' : 'สถานะการตรวจสอบ Supabase ปัจจุบัน'}</strong>
+            <div style="margin-top:6px; font-size:0.86rem; display:grid; gap:4px;">
+              <div>1. Anonymous Sign-Ins: <strong>${d.authOk ? 'เปิดใช้งานแล้ว (ผ่าน)' : 'ยังไม่ได้เปิดใช้งานใน Supabase Dashboard'}</strong></div>
+              <div>2. ตารางฐานข้อมูล (SQL Setup): <strong>${d.dbOk ? 'สร้างตารางแล้ว (ผ่าน)' : 'ยังไม่พบตาราง (ต้องรัน SQL ด้านล่างใน SQL Editor)'}</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
       function openSupabaseSetupModal() {
         const { url, key } = getSavedSupabaseCreds();
         openModal('ตั้งค่า Supabase Realtime Backend', `
+          <div id="sb-diag-box">${renderSupabaseDiagHTML()}</div>
           <p class="caption" style="margin-bottom:12px;">
             ระบบใช้ <strong>Supabase Database + Realtime + Anonymous Auth + RLS</strong> (ใช้เฉพาะ Project URL และ Publishable/Anon Key ฝั่ง Client — ห้ามใส่ Service Role Key)
           </p>
@@ -2862,12 +2887,11 @@ $$;`;
           </form>
 
           <div class="soft-box" style="margin-bottom:12px; font-size:0.84rem;">
-            <strong>ขั้นตอนการตั้งค่า Supabase (4 ขั้นตอน):</strong>
+            <strong>ขั้นตอนการตั้งค่าบน Supabase Dashboard:</strong>
             <ol style="padding-left:18px; margin-top:6px;">
-              <li>สร้างโปรเจกต์บน Supabase แล้วเปิดเมนู <strong>Authentication &gt; Providers &gt; Anonymous</strong> เพื่อเปิดใช้งาน Anonymous Sign-Ins</li>
-              <li>เปิดเมนู <strong>SQL Editor</strong> แล้ววางสคริปต์ SQL ด้านล่างแล้วกด Run</li>
-              <li>คัดลอก <strong>Project URL</strong> และ <strong>Publishable / Anon Key</strong> จาก Project Settings &gt; API มาวางด้านบน</li>
-              <li>กดบันทึกและเชื่อมต่อ เพื่อเริ่มสร้างห้องแข่งขันออนไลน์ได้ทันที</li>
+              <li>เปิดเมนู <strong>Authentication &gt; Sign In / Providers</strong> (หรือ Configuration) แล้วเปิดสวิตช์ <strong>Allow anonymous sign-ins</strong> และกด Save</li>
+              <li>เปิดเมนู <strong>SQL Editor &gt; New query</strong> แล้วกดปุ่ม <strong>"คัดลอก SQL Setup ทั้งหมด"</strong> ด้านบนไปวางแล้วกด <strong>Run</strong></li>
+              <li>กลับมากดปุ่ม <strong>"บันทึกและเชื่อมต่อ"</strong> เพื่อเริ่มสร้างห้องแข่งขันออนไลน์</li>
             </ol>
           </div>
           <pre class="sql-pre">${escapeHTML(SUPABASE_SETUP_SQL)}</pre>
@@ -2876,7 +2900,7 @@ $$;`;
         document.getElementById('sb-copy-sql-btn').onclick = async () => {
           try {
             await navigator.clipboard.writeText(SUPABASE_SETUP_SQL);
-            showToast('คัดลอก SQL Script แล้ว', 'success');
+            showToast('คัดลอก SQL Script แล้ว นำไปวางใน Supabase SQL Editor ได้เลย', 'success');
           } catch {
             showToast('กรุณาคัดลอกจากกล่องข้อความด้านล่าง', 'warn');
           }
@@ -2889,11 +2913,13 @@ $$;`;
           localStorage.setItem(LOCAL_PREFS.SB_URL, newUrl);
           localStorage.setItem(LOCAL_PREFS.SB_KEY, newKey);
           const ok = await initSupabase();
+          const diagBox = document.getElementById('sb-diag-box');
+          if (diagBox) diagBox.innerHTML = renderSupabaseDiagHTML();
           if (ok) {
             closeModal();
             showToast('เชื่อมต่อ Supabase Realtime สำเร็จ!', 'success');
           } else {
-            showToast('เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบ URL/Key, Anonymous Auth และ SQL Setup', 'danger');
+            showToast(state.sbDiag.errors[0] || 'ยังตั้งค่าบน Supabase Dashboard ไม่ครบ', 'danger');
           }
         };
       }
