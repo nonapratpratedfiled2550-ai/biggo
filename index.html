@@ -3,61 +3,23 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAMAKKHI PHET BINGO | เกมบิงโกออนไลน์สามัคคีเภทคำฉันท์</title>
-  <meta name="description"
-    content="เกมบิงโกออนไลน์แบบ Real-time เพื่อเรียนรู้วรรณคดีไทย เรื่องสามัคคีเภทคำฉันท์ ฉันท์ทั้ง 19 ชนิด พร้อมเสียงอ่านภาษาไทย" />
-
-  <!-- Google Fonts: Anuphan & IBM Plex Sans Thai -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SAMAKKHI PHET BINGO | บิงโกสามัคคีเภทคำฉันท์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-
-  <!-- Supabase JS v2 & QR Code Generator (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-
   <style>
-    /* ==========================================================================
-       DESIGN SYSTEM — MINIMAL PASTEL (ONLINE REAL-TIME EDITION)
-       ========================================================================== */
     :root {
-      --lavender: #B9A7E8;
-      --primary-dark: #8F7ACB;
-      --soft-purple: #D8C9F4;
-      --primary-light: #EAE3F8;
-      --cream: #FAF9FD;
-      --white: #FFFFFF;
-      --soft-pink: #F5E2EB;
-      --pastel-blue: #E3EDF9;
-      --pastel-yellow: #FFF1D6;
-      --pastel-green: #E2F0E6;
-
-      --text: #343044;
-      --text-secondary: #7F798F;
-      --border: #ECE7F4;
-
-      --success: #82B99A;
-      --success-text: #276345;
-      --danger: #D990A0;
-      --danger-text: #8B3A4C;
-      --warn-border: #E8CF96;
-      --warn-text: #7F5A19;
-
-      --shadow-xs: 0 2px 6px rgba(52, 48, 68, 0.03);
-      --shadow-sm: 0 6px 18px rgba(52, 48, 68, 0.05);
-      --shadow-md: 0 12px 32px rgba(52, 48, 68, 0.08);
-
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --radius-pill: 999px;
-
-      --font-head: 'Anuphan', 'IBM Plex Sans Thai', -apple-system, sans-serif;
-      --font-body: 'IBM Plex Sans Thai', 'Anuphan', -apple-system, sans-serif;
-      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --text: #2e2a45;
+      --sub: #7a7396;
+      --white: #fff;
+      --border: #e9e3f7;
+      --shadow: 0 8px 24px rgba(90, 60, 160, .12);
+      --head: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      --body: 'IBM Plex Sans Thai', 'Anuphan', sans-serif;
+      --grad: linear-gradient(135deg, #8b5cf6, #ec4899 55%, #f59e0b)
     }
 
     *,
@@ -65,150 +27,182 @@
     *::after {
       box-sizing: border-box;
       margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
+      padding: 0
     }
 
     body {
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
+      font-family: var(--body);
       color: var(--text);
-      background-color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      background: radial-gradient(circle at 10% 0%, #ede4ff 0, transparent 40%), radial-gradient(circle at 95% 10%, #ffe3ef 0, transparent 38%), radial-gradient(circle at 50% 100%, #dff6ff 0, transparent 45%), #fbf9ff;
+      background-attachment: fixed
     }
 
     h1,
     h2,
     h3,
-    h4,
-    .font-head {
-      font-family: var(--font-head);
-      color: var(--text);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    h1 {
-      font-size: clamp(1.95rem, 4vw, 2.9rem);
-      line-height: 1.22;
-      font-weight: 700;
-    }
-
-    h2 {
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
-      line-height: 1.3;
-    }
-
-    h3 {
-      font-size: 1.1rem;
-      line-height: 1.38;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--text);
+    .head {
+      font-family: var(--head);
+      font-weight: 700
     }
 
     button {
+      font-family: inherit;
       cursor: pointer;
       border: none;
       background: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--primary-dark);
-      outline-offset: 2px;
+      color: inherit
     }
 
     .container {
-      width: 100%;
-      max-width: 1200px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 18px
     }
 
     .hidden {
-      display: none !important;
+      display: none !important
     }
 
-    .view-section {
+    .view {
       display: none;
-      padding: 28px 0 64px;
-      animation: fadeUp 0.22s ease-out;
+      padding: 26px 0 56px;
+      animation: up .25s ease-out
     }
 
-    .view-section.active {
-      display: block;
+    .view.active {
+      display: block
     }
 
-    @keyframes fadeUp {
+    @keyframes up {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(8px)
       }
 
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none
       }
     }
 
-    @keyframes callChange {
+    @keyframes pop {
       0% {
-        opacity: 0;
-        transform: translateY(8px) scale(0.97);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes popMark {
-      0% {
-        transform: scale(0.94);
+        transform: scale(.92)
       }
 
       60% {
-        transform: scale(1.03);
+        transform: scale(1.06)
       }
 
       100% {
-        transform: scale(1);
+        transform: scale(1)
       }
     }
 
-    .caption {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
+    @keyframes glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, .6)
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(245, 158, 11, 0)
+      }
     }
 
-    /* Surfaces & Buttons */
-    .surface-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-xs);
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 10px 24px rgba(139, 92, 246, .4), 0 0 0 0 rgba(236, 72, 153, .5)
+      }
+
+      50% {
+        box-shadow: 0 10px 24px rgba(139, 92, 246, .4), 0 0 0 12px rgba(236, 72, 153, 0)
+      }
     }
 
-    .soft-box {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+    .navbar {
+      background: var(--grad);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(139, 92, 246, .3)
+    }
+
+    .nav {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .brand {
+      font-family: var(--head);
+      font-weight: 700;
+      color: #fff;
+      font-size: 1.05rem;
+      letter-spacing: .02em
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px
+    }
+
+    .nav-link {
+      color: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: var(--head)
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, .25)
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 0 20px
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.2;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero p {
+      color: var(--sub);
+      margin: 10px 0 24px;
+      font-size: 1.05rem
+    }
+
+    .chips-deco {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px
+    }
+
+    .chips-deco span {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: hsl(var(--h) 80% 62%);
+      box-shadow: 0 4px 10px hsl(var(--h) 80% 62%/.4);
+      animation: pop 2.4s ease-in-out infinite
     }
 
     .btn {
@@ -216,3588 +210,717 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-family: var(--font-head);
+      font-family: var(--head);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: .92rem;
       padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      transition: all var(--transition);
-      white-space: nowrap;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      transition: all .2s;
+      white-space: nowrap
     }
 
     .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+      opacity: .45;
+      cursor: not-allowed
     }
 
     .btn-primary {
-      background: var(--primary-dark);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, .3)
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: #7D67BD;
+      transform: translateY(-2px)
     }
 
-    .btn-secondary {
-      background: var(--white);
-      color: var(--text);
-      border-color: var(--border);
+    .btn-sec {
+      background: #fff;
+      border-color: var(--border)
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--primary-light);
-      border-color: var(--lavender);
+    .btn-sec:hover:not(:disabled) {
+      background: #f3ecff;
+      border-color: #c4b0f5
     }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
+    .btn-pink {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, .3)
     }
 
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--primary-light);
-      color: var(--text);
+    .btn-start {
+      font-size: 1.2rem;
+      padding: 16px 44px;
+      border-radius: 16px;
+      background: var(--grad);
+      color: #fff;
+      animation: pulse 2.2s infinite
     }
 
-    .btn-success {
-      background: var(--pastel-green);
-      color: var(--success-text);
-      border-color: rgba(130, 185, 154, 0.5);
+    .btn-start:hover {
+      transform: translateY(-3px) scale(1.03);
+      animation: none
     }
 
-    .btn-success:hover:not(:disabled) {
-      background: #D4E9DA;
-    }
-
-    .btn-danger {
-      background: var(--soft-pink);
-      color: var(--danger-text);
-      border-color: rgba(217, 144, 160, 0.5);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #EED3DF;
-    }
-
-    .btn-lg {
-      padding: 13px 24px;
-      font-size: 0.98rem;
-      border-radius: 12px;
-    }
-
-    .btn-sm {
-      padding: 7px 13px;
-      font-size: 0.84rem;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
+    .card {
+      background: #fff;
       border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all var(--transition);
-    }
-
-    .icon-btn:hover {
-      border-color: var(--lavender);
-      color: var(--primary-dark);
-      background: var(--primary-light);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow)
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-head);
-      font-size: 0.78rem;
+      font-family: var(--head);
+      font-size: .78rem;
       font-weight: 600;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: #f0e8ff;
+      color: #7c3aed
     }
 
-    .pill-neutral {
-      background: var(--cream);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+    .pill.y {
+      background: #fff0c9;
+      color: #a16207
     }
 
-    .pill-success {
-      background: var(--pastel-green);
-      color: var(--success-text);
+    .pill.h {
+      background: hsl(var(--h) 85% 92%);
+      color: hsl(var(--h) 55% 32%)
     }
 
-    .pill-danger {
-      background: var(--soft-pink);
-      color: var(--danger-text);
+    .caption {
+      font-size: .84rem;
+      color: var(--sub)
     }
 
-    .pill-yellow {
-      background: var(--pastel-yellow);
-      color: var(--warn-text);
+    .game-wrap {
+      max-width: 620px;
+      margin: 0 auto
     }
 
-    .pill-blue {
-      background: var(--pastel-blue);
-      color: #36577D;
-    }
-
-    /* Forms */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-family: var(--font-head);
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--white);
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      outline: none;
-      border-color: var(--primary-dark);
-      box-shadow: 0 0 0 3px var(--primary-light);
-    }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--white);
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-
-    .data-table th {
-      font-family: var(--font-head);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      background: var(--cream);
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .data-table td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 400;
-      background: rgba(250, 249, 253, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      flex-shrink: 0;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(143, 122, 203, 0.25);
-    }
-
-    .brand-title {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.98rem;
-      display: block;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-link {
-      font-family: var(--font-head);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      transition: all var(--transition);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    .nav-link.active {
-      font-weight: 600;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-    }
-
-    /* Homepage */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      align-items: center;
-      gap: 40px;
-      padding: 28px 0 42px;
-    }
-
-    .hero-title span {
-      color: var(--primary-dark);
-    }
-
-    .hero-desc {
-      color: var(--text-secondary);
-      font-size: 1.04rem;
-      margin: 16px 0 24px;
-      max-width: 540px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-preview-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-      max-width: 400px;
-      width: 100%;
-      margin-left: auto;
-    }
-
-    .hero-caller-sample {
-      background: var(--primary-light);
-      border: 1px solid var(--soft-purple);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .hero-mini-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .hero-mini-cell {
-      aspect-ratio: 1;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4px;
-      font-size: 0.66rem;
-      line-height: 1.2;
-      color: var(--text-secondary);
-    }
-
-    .hero-mini-cell.called {
-      background: var(--pastel-yellow);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
-      font-weight: 600;
-    }
-
-    .hero-mini-cell.marked {
-      background: var(--primary-light);
-      border-color: var(--lavender);
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-    }
-
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: grid;
-      place-items: center;
-      margin-bottom: 10px;
-    }
-
-    /* Avatar Picker */
-    .avatar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 8px;
-    }
-
-    .avatar-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      padding: 9px 6px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--white);
-      transition: all var(--transition);
-    }
-
-    .avatar-btn:hover {
-      border-color: var(--lavender);
-    }
-
-    .avatar-btn.selected {
-      border-color: var(--primary-dark);
-      background: var(--primary-light);
-      box-shadow: 0 0 0 2px rgba(185, 167, 232, 0.45);
-    }
-
-    .avatar-chip {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    /* Waiting Room */
-    .waiting-grid {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .room-code-hero {
-      font-family: var(--font-head);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--primary-dark);
-      margin: 6px 0 10px;
-    }
-
-    .qr-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      margin: 10px 0;
-    }
-
-    .player-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--cream);
-    }
-
-    /* Game Room (3-Part Layout) */
-    .game-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 16px;
-      margin-bottom: 18px;
-    }
-
-    .game-3col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 0.9fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    /* Caller Display (Part 2) */
-    .caller-card {
-      background: var(--white);
-      border: 1.5px solid var(--soft-purple);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .caller-stage {
-      background: linear-gradient(180deg, #FAF7FE 0%, #F1EBFC 100%);
-      border: 1px solid var(--soft-purple);
-      border-radius: var(--radius-md);
-      padding: 22px 16px;
-      text-align: center;
-      margin: 12px 0;
-    }
-
-    .caller-chant-name {
-      font-family: var(--font-head);
-      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
-      font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.28;
-      margin: 8px 0 6px;
-      animation: callChange 0.28s ease-out;
-    }
-
-    .voice-speaking-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      background: var(--white);
-      border: 1px solid var(--soft-purple);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    /* Player BINGO Board (Part 1) */
-    .board-grid {
-      display: grid;
-      gap: 8px;
+    .caller {
+      border-radius: 18px;
+      padding: 14px;
       margin-top: 12px;
+      background: linear-gradient(135deg, #f3ecff, #ffeaf4);
+      border: 1.5px solid #e0d0ff
     }
 
-    .board-grid.size-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .board-grid.size-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .bingo-cell {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--white);
-      padding: 8px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .stage {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 10px;
       text-align: center;
-      gap: 5px;
-      transition: all var(--transition);
+      margin: 10px 0;
+      box-shadow: inset 0 0 0 2px #f0e6ff
     }
 
-    .bingo-cell .cell-name {
-      font-family: var(--font-head);
-      font-size: clamp(0.76rem, 1.15vw, 0.92rem);
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text);
-      word-break: break-word;
+    .call-name {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: up .3s
     }
 
-    .bingo-cell .cell-state {
-      font-size: 0.68rem;
-      color: var(--text-secondary);
-    }
-
-    /* 3 Distinct Cell States */
-    .bingo-cell.state-uncalled {
-      background: var(--white);
-      border-color: var(--border);
-    }
-
-    .bingo-cell.state-called {
-      background: var(--pastel-yellow);
-      border-color: var(--warn-border);
-      box-shadow: 0 0 0 3px rgba(255, 241, 214, 0.75);
-    }
-
-    .bingo-cell.state-called:hover {
-      transform: translateY(-2px);
-      border-color: #D1AE62;
-    }
-
-    .bingo-cell.state-called .cell-state {
-      color: var(--warn-text);
-      font-weight: 600;
-    }
-
-    .bingo-cell.state-marked {
-      background: var(--primary-light);
-      border-color: var(--primary-dark);
-      animation: popMark 0.24s ease-out;
-    }
-
-    .bingo-cell.state-marked .cell-name {
-      color: var(--primary-dark);
-    }
-
-    .bingo-cell.state-marked .cell-state {
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-
-    .bingo-cell.in-bingo-line {
-      background: var(--pastel-green);
-      border-color: var(--success);
-    }
-
-    .bingo-cell.in-bingo-line .cell-name,
-    .bingo-cell.in-bingo-line .cell-state {
-      color: var(--success-text);
-    }
-
-    .cell-check {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: var(--primary-dark);
-      color: #FFFFFF;
-      font-size: 0.7rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .bingo-cell.in-bingo-line .cell-check {
-      background: var(--success-text);
-    }
-
-    /* History & Live Leaderboard (Part 3) */
-    .called-history-list {
+    .history {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-height: 170px;
+      max-height: 110px;
       overflow-y: auto;
-      margin-top: 10px;
+      margin-top: 10px
     }
 
-    .lb-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      margin-bottom: 8px;
-    }
-
-    .lb-item.is-me {
-      border-color: var(--lavender);
-      background: #F6F2FD;
-    }
-
-    /* Chant Library */
-    .library-grid {
+    .board {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .filter-chips {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
+      margin-top: 14px
     }
 
-    .filter-chip {
-      font-family: var(--font-head);
-      font-size: 0.84rem;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--text-secondary);
-    }
-
-    .filter-chip.active {
-      background: var(--primary-light);
-      border-color: var(--primary-dark);
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-
-    /* Banners, Toasts & Modal */
-    .alert-banner {
+    .cell {
+      position: relative;
+      aspect-ratio: 1/1;
+      border-radius: 14px;
+      padding: 6px 4px;
       display: flex;
       align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: hsl(var(--h) 90% 94%);
+      border: 2px solid hsl(var(--h) 70% 82%);
+      transition: all .2s
+    }
+
+    .cell-name {
+      font-family: var(--head);
+      font-weight: 600;
+      font-size: clamp(.72rem, 2.6vw, .92rem);
+      line-height: 1.25;
+      color: hsl(var(--h) 50% 28%);
+      word-break: break-word
+    }
+
+    .cell.called {
+      background: #fff3c4;
+      border-color: #f59e0b;
+      animation: glow 1.6s infinite
+    }
+
+    .cell.called:hover {
+      transform: translateY(-3px)
+    }
+
+    .cell.marked {
+      background: hsl(var(--h) 70% 58%);
+      border-color: hsl(var(--h) 70% 45%);
+      animation: pop .25s;
+      box-shadow: 0 6px 14px hsl(var(--h) 70% 58%/.45)
+    }
+
+    .cell.marked .cell-name {
+      color: #fff
+    }
+
+    .cell.win {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-color: #059669
+    }
+
+    .cell.win .cell-name {
+      color: #fff
+    }
+
+    .check {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      color: #7c3aed;
+      font-size: .7rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700
+    }
+
+    .banner {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #fff;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 1.05rem
+    }
+
+    .legend {
+      display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: .76rem;
+      color: var(--sub)
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--white);
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      margin-top: 14px
     }
 
-    .alert-banner.warn {
-      background: var(--pastel-yellow);
-      border-color: var(--warn-border);
-      color: var(--warn-text);
+    .lib-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-family: var(--head);
+      font-weight: 600;
+      font-size: .92rem;
+      background: hsl(var(--h) 90% 94%);
+      border-left: 6px solid hsl(var(--h) 70% 58%);
+      color: hsl(var(--h) 50% 26%)
     }
 
-    .alert-banner.danger {
-      background: var(--soft-pink);
-      border-color: rgba(217, 144, 160, 0.6);
-      color: var(--danger-text);
+    .input {
+      width: 100%;
+      max-width: 340px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: .95rem
     }
 
-    .alert-banner.ok {
-      background: var(--pastel-green);
-      border-color: rgba(130, 185, 154, 0.6);
-      color: var(--success-text);
+    .input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px #eadfff
     }
 
     .toast-stack {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      right: 18px;
       z-index: 950;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: min(360px, calc(100vw - 32px));
-      pointer-events: none;
+      pointer-events: none
     }
 
     .toast {
-      pointer-events: auto;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary-dark);
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow-md);
-      animation: fadeUp 0.2s ease-out;
+      background: #fff;
+      border-left: 5px solid #8b5cf6;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .9rem;
+      box-shadow: var(--shadow);
+      animation: up .2s
     }
 
     .toast.success {
-      border-left-color: var(--success);
-    }
-
-    .toast.danger {
-      border-left-color: var(--danger);
+      border-left-color: #10b981
     }
 
     .toast.warn {
-      border-left-color: #D4A44D;
+      border-left-color: #f59e0b
     }
 
-    #confetti-canvas {
+    #confetti {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 900;
+      z-index: 900
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 800;
-      background: rgba(52, 48, 68, 0.36);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    .footer {
+      text-align: center;
+      padding: 26px 0;
+      color: var(--sub);
+      font-size: .85rem
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    html {
+      -webkit-text-size-adjust: 100%
     }
 
-    .modal-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      width: 100%;
-      max-width: 580px;
-      max-height: calc(100vh - 32px);
-      overflow-y: auto;
-      box-shadow: var(--shadow-md);
+    button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent
     }
 
-    .modal-box.wide {
-      max-width: 780px;
+    .navbar {
+      padding-top: env(safe-area-inset-top, 0px)
     }
 
-    .sql-pre {
-      background: #F6F4FA;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      max-height: 240px;
-      overflow: auto;
-      white-space: pre;
-      color: var(--text);
+    body {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
     }
 
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--white);
-      padding: 32px 0;
-      margin-top: 40px;
+    .btn {
+      min-height: 46px
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1120px) {
-      .game-3col {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .game-part-caller {
-        order: -1;
-        grid-column: 1 / -1;
-      }
+    .nav-link {
+      min-height: 40px
     }
 
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-preview-card {
-        margin: 0 auto;
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .waiting-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .library-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .game-3col {
-        grid-template-columns: 1fr;
-      }
-
-      .game-part-caller {
-        order: -2;
-        grid-column: auto;
-      }
-
-      .game-part-board {
-        order: -1;
-      }
+    .cell {
+      min-height: 62px
     }
 
-    @media (max-width: 768px) {
+    .cell-name {
+      overflow-wrap: anywhere
+    }
+
+    @media(max-width:600px) {
       .container {
-        padding: 0 15px;
+        padding: 0 12px
       }
 
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--white);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 15px;
-        box-shadow: var(--shadow-sm);
+      .nav-link {
+        padding: 6px 10px;
+        font-size: .82rem
       }
 
-      .nav-links.open {
-        display: flex;
+      .brand {
+        font-size: .9rem
       }
 
-      .mobile-menu-btn {
-        display: inline-flex;
+      .board {
+        gap: 6px
       }
 
-      .library-grid,
-      .steps-grid {
-        grid-template-columns: 1fr;
+      .btn-start {
+        width: 100%
       }
 
-      .board-grid {
-        gap: 6px;
+      .card {
+        padding: 14px;
+        border-radius: 18px
       }
 
-      .bingo-cell {
-        padding: 5px 3px;
-        border-radius: 10px;
+      .caller .btn {
+        flex: 1 1 auto;
+        padding: 10px 12px
       }
 
-      .bingo-cell .cell-name {
-        font-size: 0.78rem;
+      .cell {
+        border-radius: 12px
       }
 
-      .bingo-cell .cell-state {
-        font-size: 0.62rem;
+      .cell-name {
+        font-size: clamp(.68rem, 3.1vw, .8rem)
+      }
+    }
+
+    @media(min-width:700px) {
+      .game-wrap {
+        max-width: 760px
       }
 
-      .brand-sub {
-        display: none;
+      .card {
+        padding: 28px
+      }
+
+      .board {
+        gap: 12px;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .cell {
+        border-radius: 18px
+      }
+
+      .cell-name {
+        font-size: clamp(.95rem, 2.2vw, 1.2rem)
+      }
+
+      .call-name {
+        font-size: 2.2rem
+      }
+
+      .btn {
+        font-size: 1.02rem;
+        padding: 12px 22px
+      }
+
+      .pill {
+        font-size: .88rem
+      }
+
+      .check {
+        width: 24px;
+        height: 24px;
+        font-size: .85rem;
+        top: 7px;
+        right: 7px
+      }
+
+      .lib-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
+      }
+
+      .hero {
+        padding: 56px 0 30px
+      }
+
+      .chips-deco span {
+        width: 48px;
+        height: 48px
+      }
+    }
+
+    @media(min-width:900px) and (orientation:landscape) {
+      .game-wrap {
+        max-width: 1080px
+      }
+
+      .gcard {
+        display: grid;
+        grid-template-columns: minmax(320px, .9fr) 1.1fr;
+        column-gap: 28px;
+        align-items: start
+      }
+
+      .gcard>div:first-child {
+        grid-column: 1/-1
+      }
+
+      .gcard>.caller {
+        grid-column: 1;
+        grid-row: 2
+      }
+
+      .gcard>#banner {
+        grid-column: 1;
+        grid-row: 3
+      }
+
+      .gcard>.legend {
+        grid-column: 1;
+        grid-row: 4
+      }
+
+      .gcard>div:last-child {
+        grid-column: 1;
+        grid-row: 5
+      }
+
+      .gcard>.board {
+        grid-column: 2;
+        grid-row: 2/span 4;
+        max-width: none;
+        margin: 12px 0 0
       }
     }
   </style>
 </head>
 
 <body>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       ======================================================================== -->
   <header class="navbar">
-    <div class="container nav-inner">
-      <button type="button" class="brand" id="brand-home-btn" aria-label="กลับหน้าหลัก SAMAKKHI PHET BINGO">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.22" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-title">SAMAKKHI PHET BINGO</span>
-          <span class="brand-sub">บิงโกออนไลน์เรียลไทม์ • ฉันท์ 19 ชนิด</span>
-        </span>
-      </button>
-
-      <nav class="nav-links" id="nav-links" aria-label="เมนูหลัก">
-        <button type="button" class="nav-link active" data-nav="landing">หน้าหลัก</button>
-        <button type="button" class="nav-link" data-nav="create">สร้างห้อง</button>
-        <button type="button" class="nav-link" data-nav="join">เข้าร่วมห้อง</button>
-        <button type="button" class="nav-link" data-nav="library">คลังฉันท์ 19 ชนิด</button>
-        <button type="button" class="nav-link" data-action="howto">วิธีเล่น</button>
+    <div class="container nav">
+      <button class="brand" id="brand">🎲 SAMAKKHI PHET BINGO</button>
+      <nav class="nav-links">
+        <button class="nav-link" data-go="home">หน้าแรก</button>
+        <button class="nav-link" data-go="library">ฉันท์ 19 ชนิด</button>
       </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="pill pill-neutral" id="backend-status-pill"
-          title="ตั้งค่าการเชื่อมต่อ Supabase">Supabase</button>
-        <button type="button" class="icon-btn" id="nav-sound-btn" title="เปิด/ปิดเสียงอ่านชื่อฉันท์"
-          aria-label="เปิดหรือปิดเสียงประกาศ"></button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="เมนูนำทาง"
-          aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
-      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Connection Warning / Reconnect Prompt -->
-    <div id="global-supabase-banner" class="alert-banner warn hidden" style="margin-top:18px;">
-      <div>
-        <strong class="font-head" id="global-supabase-banner-title">กำลังตรวจสอบการเชื่อมต่อ Supabase Realtime Backend</strong>
-        <div class="caption" id="global-supabase-banner-desc" style="color:inherit;"></div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary btn-sm" id="retry-supabase-btn">ตรวจสอบอีกครั้ง</button>
-        <button type="button" class="btn btn-primary btn-sm" id="open-setup-from-banner-btn">ดู SQL &amp; วิธีตั้งค่า</button>
-      </div>
-    </div>
-
-    <div id="reconnect-banner" class="alert-banner ok hidden" style="margin-top:18px;">
-      <div>
-        <strong class="font-head">พบห้องออนไลน์ล่าสุดของคุณ (<span id="reconnect-room-code"></span>)</strong>
-        <div class="caption" style="color:inherit;">
-          สามารถกลับเข้าสู่ห้องเดิมเพื่อเล่นต่อโดยข้อมูลกระดานและเครื่องหมายยังอยู่ครบ</div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-primary btn-sm" id="reconnect-now-btn">กลับเข้าห้องเดิม</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="reconnect-dismiss-btn">ซ่อน</button>
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         VIEW 1: HOMEPAGE (หน้าหลัก)
-         ====================================================================== -->
-    <section id="view-landing" class="view-section active">
-      <div class="hero-grid">
-        <div>
-          <span class="pill" style="margin-bottom:12px;">Online Multiplayer Real-time • สามัคคีเภทคำฉันท์</span>
-          <h1 class="hero-title">
-            สนุกกับเกม BINGO ออนไลน์<br />
-            <span>ฉันท์ทั้ง 19 ชนิด</span>
-          </h1>
-          <p class="hero-desc">
-            แข่งขันบิงโกวรรณคดีไทยร่วมกับเพื่อนแบบ Real-time จากคนละอุปกรณ์ ฟังเสียงประกาศชื่อฉันท์ภาษาไทย
-            ตรวจสอบกระดานสุ่มของคุณ และทำเครื่องหมายเพื่อชิง BINGO
-          </p>
-          <div class="hero-cta">
-            <button type="button" class="btn btn-primary btn-lg" data-nav-btn="create">สร้างห้อง</button>
-            <button type="button" class="btn btn-secondary btn-lg" data-nav-btn="join">เข้าร่วมห้อง</button>
-            <button type="button" class="btn btn-ghost btn-lg" data-action="howto">วิธีเล่น</button>
-          </div>
-        </div>
-
-        <!-- Minimal Pastel Preview -->
-        <div class="hero-preview-card" aria-label="ตัวอย่างหน้าจอประกาศฉันท์และกระดาน 4x4">
-          <div class="hero-caller-sample">
-            <div class="caption">ชื่อฉันท์ที่กำลังประกาศ • ลำดับที่ 3</div>
-            <div class="font-head"
-              style="font-size:1.18rem; font-weight:700; color:var(--primary-dark); margin-top:2px;">อินทรวิเชียรฉันท์
-              11</div>
-          </div>
-          <div class="hero-mini-grid-4" id="hero-mini-grid"></div>
-          <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.74rem;" class="caption">
-            <span>สีม่วง: ทำเครื่องหมายแล้ว</span>
-            <span>สีครีมอุ่น: เรียกแล้ว รอกด</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- How to Play -->
-      <div id="how-to-play" style="padding: 28px 0 12px;">
-        <div style="margin-bottom:18px;">
-          <span class="pill pill-neutral" style="margin-bottom:8px;">กติกาการเล่นออนไลน์</span>
-          <h2>วิธีเล่น SAMAKKHI PHET BINGO</h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>สร้างหรือเข้าร่วมห้อง</h3>
-            <p class="caption" style="margin-top:6px;">Host สร้างห้องรับรหัส เช่น SMP-48291
-              และเพื่อนเข้าร่วมด้วยรหัสหรือ QR Code จากคนละอุปกรณ์</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>รับกระดานสุ่มส่วนตัว</h3>
-            <p class="caption" style="margin-top:6px;">เมื่อ Host เริ่มเกม Server จะสุ่มกระดาน 4×4 (16 ช่อง) จากฉันท์ 19
-              ชนิดให้ผู้เล่นแต่ละคนไม่ซ้ำกัน</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>ฟังประกาศและทำเครื่องหมาย</h3>
-            <p class="caption" style="margin-top:6px;">ระบบกลางเรียกชื่อฉันท์ทีละชื่อพร้อมเสียงอ่านภาษาไทย
-              ผู้เล่นที่มีชื่อนั้นกดทำเครื่องหมายบนกระดาน</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">4</div>
-            <h3>เรียงครบเส้นคว้า BINGO!</h3>
-            <p class="caption" style="margin-top:6px;">เมื่อทำเครื่องหมายครบตามกติกา Server
-              ตรวจสอบความถูกต้องและประกาศผู้ชนะให้ทุกคนเห็นทันที</p>
-          </div>
-        </div>
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="chips-deco" id="deco"></div>
+        <h1>SAMAKKHI PHET<br />BINGO</h1>
+        <p>บิงโกฉันท์ 19 ชนิด จากสามัคคีเภทคำฉันท์</p>
+        <button class="btn btn-start" id="start-btn">▶ เริ่มเกม</button>
       </div>
     </section>
 
-    <!-- ======================================================================
-         VIEW 2: CREATE ROOM (สร้างห้อง)
-         ====================================================================== -->
-    <section id="view-create" class="view-section">
-      <div style="max-width:740px; margin:0 auto;">
-        <div
-          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
-          <div>
-            <span class="pill" style="margin-bottom:6px;">Host Setup</span>
-            <h2>สร้างห้องแข่งขันออนไลน์</h2>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-nav-btn="landing">กลับหน้าหลัก</button>
-        </div>
-
-        <form id="create-room-form" class="surface-card">
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
-            <div class="form-group">
-              <label class="form-label" for="create-room-name">ชื่อห้องแข่งขัน</label>
-              <input id="create-room-name" type="text" class="input" maxlength="40"
-                placeholder="เช่น ห้อง ม.6/1 ทบทวนฉันท์" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="create-nickname">ชื่อผู้เล่น (Host)</label>
-              <input id="create-nickname" type="text" class="input" maxlength="22"
-                placeholder="เช่น ครูพลอย / หัวหน้าห้อง" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">เลือก Avatar</label>
-            <div class="avatar-grid" id="create-avatar-grid"></div>
-          </div>
-
-          <div
-            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:10px;">
-            <div class="form-group">
-              <label class="form-label" for="create-max-players">ผู้เล่นสูงสุด</label>
-              <select id="create-max-players" class="select">
-                <option value="10">10 คน</option>
-                <option value="20">20 คน</option>
-                <option value="30" selected>30 คน</option>
-                <option value="50">50 คน</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="create-board-size">ขนาดกระดาน</label>
-              <select id="create-board-size" class="select">
-                <option value="4" selected>4×4 (16 ช่อง • แนะนำ)</option>
-                <option value="3">3×3 (9 ช่อง • รอบเร็ว)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="create-win-cond">เงื่อนไขชนะ</label>
-              <select id="create-win-cond" class="select">
-                <option value="1-line" selected>1 เส้น</option>
-                <option value="2-line">2 เส้น</option>
-                <option value="4-line">4 เส้น</option>
-                <option value="full-house">Full House (ครบทุกช่อง)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="create-play-minutes">เวลาเล่น</label>
-              <select id="create-play-minutes" class="select">
-                <option value="0" selected>ไม่จำกัดเวลา</option>
-                <option value="5">5 นาที</option>
-                <option value="10">10 นาที</option>
-                <option value="15">15 นาที</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="create-call-speed">ความเร็วประกาศอัตโนมัติ</label>
-              <select id="create-call-speed" class="select">
-                <option value="0">ควบคุมเอง (Manual)</option>
-                <option value="10">ทุก 10 วินาที</option>
-                <option value="15" selected>ทุก 15 วินาที</option>
-                <option value="20">ทุก 20 วินาที</option>
-                <option value="30">ทุก 30 วินาที</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
-            <button type="submit" class="btn btn-primary btn-lg" id="create-room-submit-btn">สร้างห้องออนไลน์</button>
-          </div>
-        </form>
-      </div>
+    <section id="library" class="view">
+      <h2>ฉันท์ 19 ชนิด</h2>
+      <input type="search" id="search" class="input" style="margin-top:12px" placeholder="ค้นหาชื่อฉันท์..." />
+      <div class="lib-grid" id="lib-grid"></div>
     </section>
 
-    <!-- ======================================================================
-         VIEW 3: JOIN ROOM (เข้าร่วมห้อง)
-         ====================================================================== -->
-    <section id="view-join" class="view-section">
-      <div style="max-width:680px; margin:0 auto;">
-        <div
-          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
-          <div>
-            <span class="pill" style="margin-bottom:6px;">Join Multiplayer</span>
-            <h2>เข้าร่วมห้องแข่งขัน</h2>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-nav-btn="landing">กลับหน้าหลัก</button>
-        </div>
-
-        <form id="join-room-form" class="surface-card">
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
-            <div class="form-group">
-              <label class="form-label" for="join-room-code">รหัสห้อง (Room ID)</label>
-              <input id="join-room-code" type="text" class="input"
-                style="text-transform:uppercase; letter-spacing:0.06em; font-weight:600;" maxlength="12"
-                placeholder="เช่น SMP-48291" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="join-nickname">ชื่อเล่นของคุณ</label>
-              <input id="join-nickname" type="text" class="input" maxlength="22" placeholder="กรอกชื่อที่ไม่ซ้ำในห้อง"
-                required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">เลือก Avatar</label>
-            <div class="avatar-grid" id="join-avatar-grid"></div>
-          </div>
-
-          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;">
-            <button type="submit" class="btn btn-primary btn-lg" id="join-room-submit-btn">เข้าสู่ห้องรอ (Waiting
-              Room)</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         VIEW 4: WAITING ROOM (ห้องรอก่อนเริ่มเกม)
-         ====================================================================== -->
-    <section id="view-waiting" class="view-section">
-      <div class="waiting-grid">
-        <div class="surface-card" style="text-align:center;">
-          <span class="pill" id="wait-room-name-pill">ห้องแข่งขัน</span>
-          <div class="caption" style="margin-top:10px;">รหัสห้องสำหรับชวนเพื่อน</div>
-          <div class="room-code-hero" id="wait-room-code">SMP-00000</div>
-          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="copy-room-code-btn">คัดลอกรหัสห้อง</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="copy-room-link-btn">คัดลอกลิงก์ชวน</button>
-          </div>
-
-          <div class="qr-box">
-            <div id="wait-qr-svg" aria-label="QR Code สำหรับเข้าห้อง"></div>
-            <span class="caption">สแกนเพื่อเข้าร่วมห้องทันที</span>
-          </div>
-
-          <div class="soft-box" style="text-align:left; margin-top:12px; font-size:0.86rem;" id="wait-settings-summary">
-          </div>
-        </div>
-
-        <div class="surface-card">
-          <div
-            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <div>
-              <h3>ผู้เล่นในห้อง (<span id="wait-player-count">0</span>/<span id="wait-max-players">30</span>)</h3>
-              <div class="caption">อัปเดตสถานะผู้เล่นแบบ Real-time</div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary btn-sm"
-                id="wait-unlock-audio-btn">ทดสอบ/เปิดเสียงไทย</button>
-              <button type="button" class="btn btn-danger btn-sm" id="wait-leave-btn">ออกจากห้อง</button>
-            </div>
-          </div>
-
-          <div id="wait-host-disconnect-alert" class="alert-banner danger hidden">
-            <span>Host ขาดการเชื่อมต่อชั่วคราว — สามารถโอนสิทธิ์ Host เพื่อดำเนินเกมต่อได้</span>
-            <button type="button" class="btn btn-primary btn-sm" id="wait-claim-host-btn">รับสิทธิ์ Host</button>
-          </div>
-
-          <div id="wait-players-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px;"></div>
-
-          <div
-            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:14px; border-top:1px solid var(--border);">
-            <button type="button" class="btn btn-secondary btn-lg" id="wait-toggle-ready-btn">พร้อมเล่น</button>
-            <button type="button" class="btn btn-primary btn-lg hidden"
-              id="wait-start-game-btn">เริ่มเกมและสุ่มกระดาน</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         VIEW 5: GAME ROOM (3-PART REALTIME GAMEPLAY)
-         ====================================================================== -->
-    <section id="view-game" class="view-section">
-      <!-- Top Bar -->
-      <div class="game-top-bar">
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="pill" id="game-room-code-pill">SMP-00000</span>
-          <span class="pill pill-neutral" id="game-win-rule-pill">กติกา: 1 เส้น</span>
-          <span class="pill pill-blue hidden" id="game-time-limit-pill">เวลาเหลือ 00:00</span>
-          <span class="pill pill-yellow hidden" id="game-paused-pill">หยุดชั่วคราว</span>
-        </div>
-        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="caption" id="game-my-stats-label">ทำเครื่องหมาย 0/16 • 0 เส้น</span>
-          <button type="button" class="btn btn-danger btn-sm" id="game-leave-btn">ออกจากห้อง</button>
-        </div>
-      </div>
-
-      <div id="game-host-disconnect-alert" class="alert-banner danger hidden">
-        <span>Host หลุดจากการเชื่อมต่อ สามารถกดรับสิทธิ์เป็น Host เพื่อควบคุมการประกาศต่อได้</span>
-        <button type="button" class="btn btn-primary btn-sm" id="game-claim-host-btn">รับสิทธิ์เป็น Host แทน</button>
-      </div>
-
-      <div id="audio-autoplay-banner" class="alert-banner warn hidden">
-        <span>เบราว์เซอร์บล็อกเสียงอัตโนมัติ กดปุ่มนี้หนึ่งครั้งเพื่อเปิดเสียงอ่านชื่อฉันท์ภาษาไทย</span>
-        <button type="button" class="btn btn-primary btn-sm" id="game-unlock-audio-btn">เปิดใช้งานเสียงประกาศ</button>
-      </div>
-
-      <!-- 3-Part Workspace -->
-      <div class="game-3col">
-        <!-- PART 1: Player's BINGO Board -->
-        <section class="surface-card game-part-board" aria-label="กระดานบิงโกของคุณ">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <section id="game" class="view">
+      <div class="game-wrap">
+        <button class="btn btn-sec" id="back-btn" style="margin-bottom:12px">← กลับหน้าแรก</button>
+        <div class="card gcard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <div>
               <h3>กระดานของคุณ</h3>
-              <div class="caption" id="board-owner-caption">สุ่มเฉพาะผู้เล่น • แก้ไขไม่ได้</div>
+              <div class="caption" id="lines">0 เส้นบิงโก</div>
             </div>
-            <span class="pill pill-neutral" id="board-marked-pill">0/16 ช่อง</span>
+            <span class="pill" id="marked">0/16 ช่อง</span>
           </div>
-
-          <div class="board-grid size-4" id="player-bingo-board"></div>
-
-          <div
-            style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:0.76rem;"
-            class="caption">
-            <span>ขาว: ยังไม่เรียก</span>
-            <span>ครีมทอง: เรียกแล้ว กดได้</span>
-            <span>ม่วง/เขียว: ทำเครื่องหมายแล้ว</span>
-          </div>
-        </section>
-
-        <!-- PART 2: Live Chant Caller & Host Controls -->
-        <section class="caller-card game-part-caller" aria-label="ระบบประกาศชื่อฉันท์">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="pill">Live Chant Caller</span>
-            <span class="caption" id="caller-counter-label">เรียกแล้ว 0/19 • เหลือ 19 ชนิด</span>
-          </div>
-
-          <div class="caller-stage">
-            <div class="caption" id="caller-order-label">รอเริ่มประกาศชื่อฉันท์</div>
-            <div class="caller-chant-name" id="caller-current-name">-</div>
-            <div style="margin-top:8px;">
-              <span class="voice-speaking-badge hidden" id="voice-speaking-badge">กำลังอ่านออกเสียง (th-TH)...</span>
+          <div class="caller" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="pill y" id="status">ยังไม่เริ่มเกม</span>
+              <span class="caption" id="count">เรียกแล้ว 0/19</span>
             </div>
+            <div class="stage">
+              <div class="caption">ฉันท์ที่ประกาศ</div>
+              <div class="call-name" id="call-name">-</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" id="next-btn" disabled>เรียกฉันท์ถัดไป</button>
+              <button class="btn btn-sec" id="replay-btn" disabled>🔊 ฟังอีกครั้ง</button>
+              <button class="btn btn-sec" id="speed-btn">🚶 ช้า</button>
+              <button class="btn btn-sec" id="end-btn" disabled>จบเกม</button>
+            </div>
+            <div class="history" id="history"></div>
           </div>
-
-          <!-- Per-device Speech Settings -->
-          <div class="soft-box" style="margin-bottom:12px;">
-            <div
-              style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-              <strong class="font-head" style="font-size:0.86rem;">เสียงประกาศภาษาไทย (เฉพาะเครื่องนี้)</strong>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-secondary btn-sm" id="voice-replay-btn">ฟังซ้ำ</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="voice-mute-btn">ปิดเสียง</button>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-              <div>
-                <label class="caption" for="voice-rate">ความเร็ว (<span id="voice-rate-val">0.95</span>x)</label>
-                <input id="voice-rate" type="range" min="0.6" max="1.4" step="0.05" value="0.95" style="width:100%;" />
-              </div>
-              <div>
-                <label class="caption" for="voice-vol">ระดับเสียง (<span id="voice-vol-val">100</span>%)</label>
-                <input id="voice-vol" type="range" min="0" max="1" step="0.1" value="1" style="width:100%;" />
-              </div>
-            </div>
-            <select id="voice-select" class="select" style="padding:7px 10px; font-size:0.84rem;"
-              aria-label="เลือกเสียงภาษาไทย"></select>
+          <div class="board" id="board"></div>
+          <div id="banner" class="banner hidden" role="status"><strong class="head">🎉 BINGO! คุณเรียงครบแล้ว</strong>
           </div>
-
-          <!-- Host-Only Dashboard Controls -->
-          <div id="host-caller-controls" class="soft-box hidden"
-            style="border-color:var(--soft-purple); background:#FAF7FE;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong class="font-head" style="font-size:0.88rem; color:var(--primary-dark);">แผงควบคุม Host</strong>
-              <span class="caption" id="host-autocall-countdown"></span>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <button type="button" class="btn btn-primary btn-sm" id="host-next-call-btn">เรียกชื่อถัดไป</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="host-repeat-call-btn">ประกาศซ้ำ</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="host-pause-btn">หยุดชั่วคราว</button>
-              <button type="button" class="btn btn-danger btn-sm" id="host-end-game-btn">จบเกม</button>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; cursor:pointer;">
-                <input type="checkbox" id="host-autocall-toggle" />
-                <span>ประกาศอัตโนมัติ (Auto Call)</span>
-              </label>
-              <select id="host-autocall-sec" class="select" style="width:auto; padding:5px 10px; font-size:0.82rem;">
-                <option value="10">ทุก 10 วินาที</option>
-                <option value="15">ทุก 15 วินาที</option>
-                <option value="20">ทุก 20 วินาที</option>
-                <option value="30">ทุก 30 วินาที</option>
-              </select>
-            </div>
+          <div class="legend"><span>🟦 ยังไม่เรียก</span><span>🟨 ถูกเรียกแล้ว</span><span>🟪
+              ทำเครื่องหมายแล้ว</span><span>🟩 ครบเส้น</span></div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sec" id="clear-btn">ล้างเครื่องหมาย</button>
+            <button class="btn btn-pink" id="restart-btn">เริ่มเกมใหม่</button>
           </div>
-        </section>
-
-        <!-- PART 3: Live Leaderboard & Call History -->
-        <section class="surface-card game-part-side" aria-label="อันดับเรียลไทม์และประวัติการเรียก">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3>อันดับแบบ Real-time</h3>
-            <span class="caption" id="live-bingo-count">BINGO: 0 คน</span>
-          </div>
-          <div id="live-leaderboard-list"></div>
-
-          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong class="font-head" style="font-size:0.92rem;">ประวัติฉันท์ที่เรียกแล้ว (<span
-                  id="called-history-count">0</span>)</strong>
-              <span class="caption">เรียงล่าสุด</span>
-            </div>
-            <div class="called-history-list" id="called-history-list"></div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         VIEW 6: GAME RESULT & WINNER CELEBRATION
-         ====================================================================== -->
-    <section id="view-result" class="view-section">
-      <div class="surface-card" style="text-align:center; max-width:860px; margin:0 auto 20px;">
-        <span class="pill pill-success" style="margin-bottom:10px;">ผลการแข่งขันอย่างเป็นทางการ</span>
-        <h1 style="color:var(--primary-dark); letter-spacing:0.06em;">BINGO!</h1>
-        <div id="result-winner-avatar" style="display:inline-grid; place-items:center; margin:10px auto;"></div>
-        <h2 id="result-winner-name">-</h2>
-        <p class="caption" id="result-meta-summary" style="margin-top:4px;"></p>
-
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px;">
-          <button type="button" class="btn btn-primary btn-lg hidden" id="result-play-again-btn">เล่นอีกครั้ง
-            (ห้องเดิม)</button>
-          <button type="button" class="btn btn-secondary btn-lg" data-nav-btn="create">สร้างห้องใหม่</button>
-          <button type="button" class="btn btn-ghost btn-lg" data-nav-btn="landing">กลับหน้าหลัก</button>
         </div>
       </div>
-
-      <div class="surface-card" style="max-width:860px; margin:0 auto 20px;">
-        <h3 style="margin-bottom:12px;">ตารางคะแนนและอันดับผู้เล่น</h3>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>อันดับ</th>
-                <th>ผู้เล่น</th>
-                <th>คะแนน</th>
-                <th>ทำเครื่องหมาย</th>
-                <th>เส้น BINGO</th>
-                <th>สถานะ</th>
-              </tr>
-            </thead>
-            <tbody id="result-standings-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="surface-card" style="max-width:860px; margin:0 auto;">
-        <h3 style="margin-bottom:10px;">ประวัติชื่อฉันท์ที่ประกาศทั้งหมด (<span id="result-calls-count">0</span> ชนิด)
-        </h3>
-        <div class="called-history-list" style="max-height:none;" id="result-calls-list"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         VIEW 7: CHANT LIBRARY (คลังฉันท์ 19 ชนิด)
-         ====================================================================== -->
-    <section id="view-library" class="view-section">
-      <div
-        style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-        <div>
-          <span class="pill" style="margin-bottom:6px;">คลังความรู้</span>
-          <h2>ฉันท์ทั้ง 19 ชนิด ในสามัคคีเภทคำฉันท์</h2>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" data-nav-btn="create">สร้างห้องเล่นเกม</button>
-      </div>
-
-      <div class="surface-card" style="margin-bottom:16px;">
-        <div
-          style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:12px;">
-          <input type="search" id="library-search" class="input" style="max-width:360px;"
-            placeholder="ค้นหาชื่อฉันท์ หรือจำนวนคำ..." />
-          <div class="filter-chips" id="library-filters"></div>
-        </div>
-      </div>
-
-      <div class="library-grid" id="library-grid"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container"
-      style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <div>
-        <strong class="font-head">SAMAKKHI PHET BINGO</strong>
-        <div class="caption">เกมบิงโกออนไลน์เรียลไทม์ • วรรณคดีไทย เรื่องสามัคคีเภทคำฉันท์ (ฉันท์ 19 ชนิด)</div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-ghost btn-sm" id="footer-setup-btn">ตั้งค่า Supabase &amp; SQL</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-nav-btn="library">คลังฉันท์ 19 ชนิด</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Shared Modal (Supabase Setup & SQL / Confirmations) -->
-  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box" id="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
-        <h3 id="modal-title">หัวข้อ</h3>
-        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="ปิดหน้าต่าง">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div id="modal-body"></div>
-    </div>
-  </div>
+  <footer class="footer">SAMAKKHI PHET BINGO • สามัคคีเภทคำฉันท์</footer>
 
   <script>
-    /* ==========================================================================
-       SAMAKKHI PHET BINGO — ONLINE MULTIPLAYER REAL-TIME CLIENT (VANILLA JS)
-       ========================================================================== */
     (function () {
       'use strict';
-
-      /* ------------------------------------------------------------------------
-         OPTIONAL HARDCODED SUPABASE PUBLIC CONFIG FOR VERCEL DEPLOYMENT
-         (Use ONLY Supabase Project URL and Publishable / Anon Key — NEVER Service Role Key!)
-         ------------------------------------------------------------------------ */
-      const DEFAULT_SUPABASE_URL = 'https://ddkeevhcdnyeivhtrxdp.supabase.co';
-      const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_h2sW6D_GJfbIWuJma37aAg_48k0uUr9';
-
-      const LOCAL_PREFS = {
-        SB_URL: 'sp_online_sb_url',
-        SB_KEY: 'sp_online_sb_key',
-        SOUND_MUTED: 'sp_online_sound_muted',
-        VOICE_RATE: 'sp_online_voice_rate',
-        VOICE_VOL: 'sp_online_voice_vol',
-        VOICE_URI: 'sp_online_voice_uri',
-        LAST_ROOM: 'sp_online_last_room'
-      };
-
-      /* 19 Chants from User Specification */
-      const CHANTS_19 = [
-        { id: 'chant-01', name: 'อินทรวิเชียรฉันท์ 11', syllables: 11, prosody: '1 บทมี 2 บาท บาทละ 11 คำ (วรรคหน้า 5 คำ วรรคหลัง 6 คำ)', use: 'ลีลากระชับ งดงาม อ่อนหวาน ใช้บรรยายความหรือพรรณนาอารมณ์' },
-        { id: 'chant-02', name: 'โตฏกฉันท์ 12', syllables: 12, prosody: '1 บทมี 2 บาท บาทละ 12 คำ', use: 'จังหวะกระชั้นคึกคัก เร้าใจ เหมาะกับการบรรยายเหตุการณ์ตื่นเต้น' },
-        { id: 'chant-03', name: 'ภุชงคประยาตฉันท์ 12', syllables: 12, prosody: '1 บทมี 2 บาท บาทละ 12 คำ (วรรคหน้า 6 คำ วรรคหลัง 6 คำ)', use: 'แปลว่าการเคลื่อนไปแห่งงู จังหวะต่อเนื่องรวดเร็ว' },
-        { id: 'chant-04', name: 'วสันตดิลกฉันท์ 14', syllables: 14, prosody: '1 บทมี 2 บาท บาทละ 14 คำ (วรรคหน้า 7 คำ วรรคหลัง 7 คำ)', use: 'ไพเราะอ่อนหวาน นิยมใช้ชมความงาม ชมเมือง หรือธรรมชาติ' },
-        { id: 'chant-05', name: 'มาลินีฉันท์ 15', syllables: 15, prosody: '1 บทมี 2 บาท บาทละ 15 คำ', use: 'ลีลาเป็นสง่า เหมาะกับการพรรณนาหรือบรรยายความขรึมขัง' },
-        { id: 'chant-06', name: 'อุปชาติฉันท์ 11', syllables: 11, prosody: '1 บทมี 2 บาท บาทละ 11 คำ (ผสมอินทรวิเชียรกับอุเปนทรวิเชียร)', use: 'ใช้เดินเรื่องหรือเจรจาความเมือง' },
-        { id: 'chant-07', name: 'อุเปนทรวิเชียรฉันท์ 11', syllables: 11, prosody: '1 บทมี 2 บาท บาทละ 11 คำ (คำแรกของวรรคหน้าเป็นลหุ)', use: 'ใช้ดำเนินเรื่องทั่วไปอย่างสละสลวย' },
-        { id: 'chant-08', name: 'สัททุลวิกกีฬิตฉันท์ 19', syllables: 19, prosody: '1 บทมี 1 บาท แบ่งเป็น 3 วรรค (12, 5, 2 คำ รวม 19 คำ)', use: 'ลีลาสง่างาม เคร่งขรึม หนักแน่น นิยมใช้ในบทไหว้ครูหรือสดุดี' },
-        { id: 'chant-09', name: 'สัทธราฉันท์ 21', syllables: 21, prosody: '1 บทมี 1 บาท แบ่งเป็น 4 วรรค (7, 7, 4, 3 คำ รวม 21 คำ)', use: 'ให้ลีลาโอฬาร ยิ่งใหญ่ ทรงพลัง' },
-        { id: 'chant-10', name: 'กมลฉันท์ 12', syllables: 12, prosody: '1 บทมี 2 บาท บาทละ 12 คำ', use: 'แปลว่าดอกบัว ลีลาเร่งเร้า กระฉับกระเฉง' },
-        { id: 'chant-11', name: 'วงสัฏฐฉันท์ 12', syllables: 12, prosody: '1 บทมี 2 บาท บาทละ 12 คำ (วรรคหน้า 6 คำ วรรคหลัง 6 คำ)', use: 'สำเนียงไพเราะนุ่มนวล เหมาะกับการบรรยายเรื่องราว' },
-        { id: 'chant-12', name: 'อีทิสังฉันท์ 20', syllables: 20, prosody: '1 บทมี 2 บาท บาทละ 20 คำ', use: 'เสียงกระแทกกระทั้น เร้าอารมณ์โกรธเคืองหรือตื่นเต้น' },
-        { id: 'chant-13', name: 'อุปัฏฐิตาฉันท์ 11', syllables: 11, prosody: '1 บทมี 2 บาท บาทละ 11 คำ (วรรคหน้า 5 คำ วรรคหลัง 6 คำ)', use: 'ลีลาประณีต เหมาะกับการบรรยายความพิเคราะห์หรือเจรจา' },
-        { id: 'chant-14', name: 'มาณวกฉันท์ 8', syllables: 8, prosody: '1 บทมี 2 บาท บาทละ 8 คำ', use: 'จังหวะกระฉับกระเฉงว่องไว ดุจมาณพหนุ่ม' },
-        { id: 'chant-15', name: 'จิตรปทาฉันท์ 8', syllables: 8, prosody: '1 บทมี 2 บาท บาทละ 8 คำ', use: 'ลีลาเบาสบาย เหมาะกับบทสนทนาหรือเล่าเรื่องย่อ' },
-        { id: 'chant-16', name: 'นันททายีฉันท์ 16', syllables: 16, prosody: 'ฉันท์ขนาด 16 คำตามรายชื่อในชุดการเรียน', use: 'แต่งสลับเปลี่ยนจังหวะในการดำเนินเรื่อง' },
-        { id: 'chant-17', name: 'ปัฐยาวัตฉันท์ 8', syllables: 8, prosody: 'ฉันท์ขนาด 8 คำต่อวรรค (ปรับจากปัฐยาวัตตคาถา)', use: 'ใช้ดำเนินเรื่องทั่วไป อ่านคล่อง' },
-        { id: 'chant-18', name: 'อาขยานิกาฉันท์ 11', syllables: 11, prosody: '1 บทมี 2 บาท บาทละ 11 คำ (วรรคหน้า 5 คำ วรรคหลัง 6 คำ)', use: 'เหมาะกับการบรรยายและเล่าเรื่อง' },
-        { id: 'chant-19', name: 'รุจิราฉันท์ 11', syllables: 11, prosody: 'ฉันท์ขนาด 11 คำตามรายชื่อในชุดการเรียน', use: 'สร้างจังหวะนุ่มนวล ไพเราะเพลิดเพลิน' }
-      ];
-
-      const AVATARS = [
-        { id: 'av1', label: 'ผู้เรียนหญิง', bg: '#EAE3F8', fg: '#6E56B0', path: '<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>' },
-        { id: 'av2', label: 'ผู้เรียนชาย', bg: '#E3EDF9', fg: '#3B6496', path: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>' },
-        { id: 'av3', label: 'หนังสือ', bg: '#FFF1D6', fg: '#8B621D', path: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
-        { id: 'av4', label: 'คัมภีร์', bg: '#F5E2EB', fg: '#8C3B4D', path: '<path d="M8 2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h2z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/>' },
-        { id: 'av5', label: 'ปากกากวี', bg: '#E2F0E6', fg: '#2B6648', path: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>' },
-        { id: 'av6', label: 'นกฮูก', bg: '#EAE3F8', fg: '#6E56B0', path: '<circle cx="9" cy="10" r="2.5"/><circle cx="15" cy="10" r="2.5"/><path d="M5 6l3 2M19 6l-3 2M7 18c2 2 8 2 10 0"/>' },
-        { id: 'av7', label: 'ดอกบัว', bg: '#F5E2EB', fg: '#8C3B4D', path: '<path d="M12 4c3 4 4 8 0 12-4-4-3-8 0-12z"/><path d="M5 13c3 1 5 3 7 6-4 0-7-2-7-6z"/><path d="M19 13c-3 1-5 3-7 6 4 0 7-2 7-6z"/>' },
-        { id: 'av8', label: 'มงกุฎ', bg: '#FFF1D6', fg: '#8B621D', path: '<path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z"/>' },
-        { id: 'av9', label: 'สายฟ้า', bg: '#E3EDF9', fg: '#3B6496', path: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-        { id: 'av10', label: 'ดาว', bg: '#EAE3F8', fg: '#6E56B0', path: '<polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/>' },
-        { id: 'av11', label: 'ใบไม้', bg: '#E2F0E6', fg: '#2B6648', path: '<path d="M17 3a9 9 0 0 0-9 9c0 5 4 9 9 9 0-5 4-9 4-14z"/><path d="M4 20l9-9"/>' },
-        { id: 'av12', label: 'เข็มทิศ', bg: '#E3EDF9', fg: '#3B6496', path: '<circle cx="12" cy="12" r="9"/><polygon points="15 9 13 13 9 15 11 11 15 9"/>' }
-      ];
-
-      /* ========================================================================
-         COMPLETE SUPABASE SQL SCHEMA + RLS + REALTIME + ANTI-CHEAT RPCS
-         ======================================================================== */
-      const SUPABASE_SETUP_SQL = `-- SAMAKKHI PHET BINGO — SUPABASE SCHEMA, RLS & SERVER RPCs
--- Run this entire script in Supabase Dashboard > SQL Editor
--- Also enable Anonymous Sign-Ins in Authentication > Providers > Anonymous
-
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
--- 1. CHANTS (19 Chants)
-CREATE TABLE IF NOT EXISTS public.chants (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  syllables INT NOT NULL,
-  description TEXT NOT NULL DEFAULT ''
-);
-
-INSERT INTO public.chants (id, name, syllables, description) VALUES
-  ('chant-01', 'อินทรวิเชียรฉันท์ 11', 11, '1 บทมี 2 บาท บาทละ 11 คำ (วรรคหน้า 5 คำ วรรคหลัง 6 คำ)'),
-  ('chant-02', 'โตฏกฉันท์ 12', 12, '1 บทมี 2 บาท บาทละ 12 คำ'),
-  ('chant-03', 'ภุชงคประยาตฉันท์ 12', 12, '1 บทมี 2 บาท บาทละ 12 คำ (วรรคหน้า 6 คำ วรรคหลัง 6 คำ)'),
-  ('chant-04', 'วสันตดิลกฉันท์ 14', 14, '1 บทมี 2 บาท บาทละ 14 คำ (วรรคหน้า 7 คำ วรรคหลัง 7 คำ)'),
-  ('chant-05', 'มาลินีฉันท์ 15', 15, '1 บทมี 2 บาท บาทละ 15 คำ'),
-  ('chant-06', 'อุปชาติฉันท์ 11', 11, '1 บทมี 2 บาท บาทละ 11 คำ'),
-  ('chant-07', 'อุเปนทรวิเชียรฉันท์ 11', 11, '1 บทมี 2 บาท บาทละ 11 คำ'),
-  ('chant-08', 'สัททุลวิกกีฬิตฉันท์ 19', 19, '1 บทมี 1 บาท แบ่งเป็น 3 วรรค (12, 5, 2 คำ)'),
-  ('chant-09', 'สัทธราฉันท์ 21', 21, '1 บทมี 1 บาท แบ่งเป็น 4 วรรค (7, 7, 4, 3 คำ)'),
-  ('chant-10', 'กมลฉันท์ 12', 12, '1 บทมี 2 บาท บาทละ 12 คำ'),
-  ('chant-11', 'วงสัฏฐฉันท์ 12', 12, '1 บทมี 2 บาท บาทละ 12 คำ'),
-  ('chant-12', 'อีทิสังฉันท์ 20', 20, '1 บทมี 2 บาท บาทละ 20 คำ'),
-  ('chant-13', 'อุปัฏฐิตาฉันท์ 11', 11, '1 บทมี 2 บาท บาทละ 11 คำ'),
-  ('chant-14', 'มาณวกฉันท์ 8', 8, '1 บทมี 2 บาท บาทละ 8 คำ'),
-  ('chant-15', 'จิตรปทาฉันท์ 8', 8, '1 บทมี 2 บาท บาทละ 8 คำ'),
-  ('chant-16', 'นันททายีฉันท์ 16', 16, 'ฉันท์ขนาด 16 คำ'),
-  ('chant-17', 'ปัฐยาวัตฉันท์ 8', 8, 'ฉันท์ขนาด 8 คำต่อวรรค'),
-  ('chant-18', 'อาขยานิกาฉันท์ 11', 11, '1 บทมี 2 บาท บาทละ 11 คำ'),
-  ('chant-19', 'รุจิราฉันท์ 11', 11, 'ฉันท์ขนาด 11 คำ')
-ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, syllables = EXCLUDED.syllables, description = EXCLUDED.description;
-
--- 2. ROOMS
-CREATE TABLE IF NOT EXISTS public.rooms (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_code TEXT NOT NULL UNIQUE,
-  room_name TEXT NOT NULL,
-  host_player_id UUID,
-  host_auth_uid UUID NOT NULL,
-  status TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'playing', 'paused', 'finished', 'closed')),
-  settings JSONB NOT NULL DEFAULT '{}'::jsonb,
-  current_call_id UUID,
-  auto_call_enabled BOOLEAN NOT NULL DEFAULT false,
-  auto_call_interval_sec INT NOT NULL DEFAULT 15,
-  last_call_at TIMESTAMPTZ,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  started_at TIMESTAMPTZ,
-  ended_at TIMESTAMPTZ
-);
-CREATE INDEX IF NOT EXISTS idx_rooms_code ON public.rooms(room_code);
-CREATE INDEX IF NOT EXISTS idx_rooms_status ON public.rooms(status);
-
--- 3. PLAYERS
-CREATE TABLE IF NOT EXISTS public.players (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_id UUID NOT NULL REFERENCES public.rooms(id) ON DELETE CASCADE,
-  auth_uid UUID NOT NULL,
-  nickname TEXT NOT NULL,
-  avatar TEXT NOT NULL,
-  is_ready BOOLEAN NOT NULL DEFAULT false,
-  is_connected BOOLEAN NOT NULL DEFAULT true,
-  is_host BOOLEAN NOT NULL DEFAULT false,
-  marked_count INT NOT NULL DEFAULT 0,
-  bingo_lines INT NOT NULL DEFAULT 0,
-  status_label TEXT NOT NULL DEFAULT 'กำลังแข่งขัน',
-  joined_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  last_seen_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (room_id, auth_uid)
-);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_players_unique_nick ON public.players(room_id, lower(nickname));
-CREATE INDEX IF NOT EXISTS idx_players_room ON public.players(room_id);
-
--- 4. BOARDS (Private per player via RLS!)
-CREATE TABLE IF NOT EXISTS public.boards (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_id UUID NOT NULL REFERENCES public.rooms(id) ON DELETE CASCADE,
-  player_id UUID NOT NULL REFERENCES public.players(id) ON DELETE CASCADE,
-  board_size INT NOT NULL DEFAULT 4,
-  board_data JSONB NOT NULL,
-  UNIQUE (room_id, player_id)
-);
-
--- 5. CALLS (Authoritative server-drawn chant sequence)
-CREATE TABLE IF NOT EXISTS public.calls (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_id UUID NOT NULL REFERENCES public.rooms(id) ON DELETE CASCADE,
-  chant_id TEXT NOT NULL REFERENCES public.chants(id),
-  call_order INT NOT NULL,
-  called_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (room_id, chant_id),
-  UNIQUE (room_id, call_order)
-);
-CREATE INDEX IF NOT EXISTS idx_calls_room ON public.calls(room_id, call_order);
-
--- 6. MARKS (Validated by server RPC against calls + own board)
-CREATE TABLE IF NOT EXISTS public.marks (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_id UUID NOT NULL REFERENCES public.rooms(id) ON DELETE CASCADE,
-  player_id UUID NOT NULL REFERENCES public.players(id) ON DELETE CASCADE,
-  chant_id TEXT NOT NULL REFERENCES public.chants(id),
-  marked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (room_id, player_id, chant_id)
-);
-CREATE INDEX IF NOT EXISTS idx_marks_player ON public.marks(room_id, player_id);
-
--- 7. GAME RESULTS
-CREATE TABLE IF NOT EXISTS public.game_results (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  room_id UUID NOT NULL REFERENCES public.rooms(id) ON DELETE CASCADE,
-  player_id UUID NOT NULL REFERENCES public.players(id) ON DELETE CASCADE,
-  score INT NOT NULL DEFAULT 0,
-  marked_count INT NOT NULL DEFAULT 0,
-  bingo_lines INT NOT NULL DEFAULT 0,
-  rank INT NOT NULL,
-  is_winner BOOLEAN NOT NULL DEFAULT false,
-  finished_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (room_id, player_id)
-);
-
--- ============================================================================
--- ROW LEVEL SECURITY (Strict read scopes; all writes via SECURITY DEFINER RPCs)
--- ============================================================================
-ALTER TABLE public.chants ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.rooms ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.players ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.boards ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.calls ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.marks ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.game_results ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS chants_read ON public.chants;
-CREATE POLICY chants_read ON public.chants FOR SELECT TO anon, authenticated USING (true);
-
-DROP POLICY IF EXISTS rooms_read ON public.rooms;
-CREATE POLICY rooms_read ON public.rooms FOR SELECT TO authenticated USING (true);
-
-DROP POLICY IF EXISTS players_read ON public.players;
-CREATE POLICY players_read ON public.players FOR SELECT TO authenticated USING (true);
-
--- Crucial: players can ONLY read their own board!
-DROP POLICY IF EXISTS boards_read_own ON public.boards;
-CREATE POLICY boards_read_own ON public.boards FOR SELECT TO authenticated
-  USING (EXISTS (SELECT 1 FROM public.players p WHERE p.id = boards.player_id AND p.auth_uid = auth.uid()));
-
-DROP POLICY IF EXISTS calls_read ON public.calls;
-CREATE POLICY calls_read ON public.calls FOR SELECT TO authenticated USING (true);
-
-DROP POLICY IF EXISTS marks_read_own ON public.marks;
-CREATE POLICY marks_read_own ON public.marks FOR SELECT TO authenticated
-  USING (EXISTS (SELECT 1 FROM public.players p WHERE p.id = marks.player_id AND p.auth_uid = auth.uid()));
-
-DROP POLICY IF EXISTS results_read ON public.game_results;
-CREATE POLICY results_read ON public.game_results FOR SELECT TO authenticated USING (true);
-
--- Enable Realtime
-DO $$
-BEGIN
-  ALTER PUBLICATION supabase_realtime ADD TABLE public.rooms;
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-DO $$
-BEGIN
-  ALTER PUBLICATION supabase_realtime ADD TABLE public.players;
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-DO $$
-BEGIN
-  ALTER PUBLICATION supabase_realtime ADD TABLE public.calls;
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-DO $$
-BEGIN
-  ALTER PUBLICATION supabase_realtime ADD TABLE public.game_results;
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-
--- ============================================================================
--- HELPER & TRANSACTIONAL SERVER RPC FUNCTIONS
--- ============================================================================
-CREATE OR REPLACE FUNCTION public._finalize_room_results(p_room_id UUID, p_winner_player_id UUID DEFAULT NULL)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_rec RECORD;
-  v_rank INT := 0;
-  v_is_win BOOLEAN;
-  v_score INT;
-BEGIN
-  DELETE FROM public.game_results WHERE room_id = p_room_id;
-
-  FOR v_rec IN
-    SELECT *
-    FROM public.players
-    WHERE room_id = p_room_id
-    ORDER BY
-      (CASE WHEN id = p_winner_player_id THEN 0 ELSE 1 END),
-      bingo_lines DESC,
-      marked_count DESC,
-      joined_at ASC
-  LOOP
-    v_rank := v_rank + 1;
-    v_is_win := (p_winner_player_id IS NOT NULL AND v_rec.id = p_winner_player_id)
-                OR (p_winner_player_id IS NULL AND v_rank = 1);
-    v_score := (v_rec.bingo_lines * 100) + (v_rec.marked_count * 10) + (CASE WHEN v_is_win THEN 50 ELSE 0 END);
-
-    INSERT INTO public.game_results (room_id, player_id, score, marked_count, bingo_lines, rank, is_winner)
-    VALUES (p_room_id, v_rec.id, v_score, v_rec.marked_count, v_rec.bingo_lines, v_rank, v_is_win);
-
-    IF v_is_win THEN
-      UPDATE public.players SET status_label = 'ชนะการแข่งขัน' WHERE id = v_rec.id;
-    END IF;
-  END LOOP;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_create_room(
-  p_room_name TEXT,
-  p_nickname TEXT,
-  p_avatar TEXT,
-  p_settings JSONB
-)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_code TEXT;
-  v_tries INT := 0;
-  v_room public.rooms;
-  v_player public.players;
-  v_auto_sec INT := COALESCE((p_settings->>'autoCallSeconds')::INT, 15);
-BEGIN
-  IF v_uid IS NULL THEN RAISE EXCEPTION 'กรุณาเข้าสู่ระบบแบบ Anonymous Auth ก่อน'; END IF;
-  IF trim(COALESCE(p_room_name, '')) = '' OR trim(COALESCE(p_nickname, '')) = '' THEN
-    RAISE EXCEPTION 'กรุณากรอกชื่อห้องและชื่อผู้เล่น';
-  END IF;
-
-  LOOP
-    v_code := 'SMP-' || lpad(floor(random() * 90000 + 10000)::INT::TEXT, 5, '0');
-    EXIT WHEN NOT EXISTS (
-      SELECT 1 FROM public.rooms WHERE room_code = v_code AND status <> 'closed'
-    );
-    v_tries := v_tries + 1;
-    IF v_tries > 20 THEN RAISE EXCEPTION 'ไม่สามารถสร้างรหัสห้องที่ไม่ซ้ำได้'; END IF;
-  END LOOP;
-
-  INSERT INTO public.rooms (room_code, room_name, host_auth_uid, settings, auto_call_enabled, auto_call_interval_sec)
-  VALUES (
-    v_code,
-    trim(p_room_name),
-    v_uid,
-    COALESCE(p_settings, '{}'::jsonb),
-    (v_auto_sec > 0),
-    GREATEST(10, CASE WHEN v_auto_sec > 0 THEN v_auto_sec ELSE 15 END)
-  )
-  RETURNING * INTO v_room;
-
-  INSERT INTO public.players (room_id, auth_uid, nickname, avatar, is_ready, is_host, is_connected)
-  VALUES (v_room.id, v_uid, trim(p_nickname), COALESCE(p_avatar, 'av1'), true, true, true)
-  RETURNING * INTO v_player;
-
-  UPDATE public.rooms SET host_player_id = v_player.id WHERE id = v_room.id RETURNING * INTO v_room;
-
-  RETURN jsonb_build_object('room', to_jsonb(v_room), 'player', to_jsonb(v_player));
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_join_room(
-  p_room_code TEXT,
-  p_nickname TEXT,
-  p_avatar TEXT
-)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_code TEXT := upper(trim(COALESCE(p_room_code, '')));
-  v_nick TEXT := trim(COALESCE(p_nickname, ''));
-  v_room public.rooms;
-  v_player public.players;
-  v_count INT;
-  v_max INT;
-BEGIN
-  IF v_uid IS NULL THEN RAISE EXCEPTION 'ไม่พบสิทธิ์ Anonymous Auth'; END IF;
-  IF v_code = '' OR v_nick = '' THEN RAISE EXCEPTION 'กรุณากรอกรหัสห้องและชื่อเล่น'; END IF;
-
-  SELECT * INTO v_room FROM public.rooms WHERE room_code = v_code FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบรหัสห้องนี้ในระบบ'; END IF;
-  IF v_room.status = 'closed' THEN RAISE EXCEPTION 'ห้องนี้ถูกปิดแล้ว'; END IF;
-
-  -- Check if user is reconnecting to the same room
-  SELECT * INTO v_player FROM public.players WHERE room_id = v_room.id AND auth_uid = v_uid;
-  IF FOUND THEN
-    UPDATE public.players SET is_connected = true, last_seen_at = now() WHERE id = v_player.id RETURNING * INTO v_player;
-    RETURN jsonb_build_object('room', to_jsonb(v_room), 'player', to_jsonb(v_player), 'reconnected', true);
-  END IF;
-
-  IF v_room.status <> 'waiting' THEN RAISE EXCEPTION 'เกมในห้องนี้เริ่มไปแล้ว ไม่สามารถเข้าใหม่ได้'; END IF;
-
-  SELECT count(*) INTO v_count FROM public.players WHERE room_id = v_room.id;
-  v_max := COALESCE((v_room.settings->>'maxPlayers')::INT, 30);
-  IF v_count >= v_max THEN RAISE EXCEPTION 'ห้องนี้เต็มแล้ว'; END IF;
-
-  IF EXISTS (SELECT 1 FROM public.players WHERE room_id = v_room.id AND lower(nickname) = lower(v_nick)) THEN
-    RAISE EXCEPTION 'ชื่อเล่นนี้มีคนใช้ในห้องแล้ว กรุณาเปลี่ยนชื่อ';
-  END IF;
-
-  INSERT INTO public.players (room_id, auth_uid, nickname, avatar, is_ready, is_host, is_connected)
-  VALUES (v_room.id, v_uid, v_nick, COALESCE(p_avatar, 'av1'), false, false, true)
-  RETURNING * INTO v_player;
-
-  RETURN jsonb_build_object('room', to_jsonb(v_room), 'player', to_jsonb(v_player), 'reconnected', false);
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_reconnect_room(p_room_code TEXT)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_player public.players;
-BEGIN
-  IF v_uid IS NULL THEN RAISE EXCEPTION 'ไม่ได้ยืนยันตัวตน'; END IF;
-  SELECT * INTO v_room FROM public.rooms WHERE room_code = upper(trim(p_room_code));
-  IF NOT FOUND OR v_room.status = 'closed' THEN RAISE EXCEPTION 'ห้องไม่พร้อมใช้งาน'; END IF;
-
-  SELECT * INTO v_player FROM public.players WHERE room_id = v_room.id AND auth_uid = v_uid;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบประวัติผู้เล่นของคุณในห้องนี้'; END IF;
-
-  UPDATE public.players SET is_connected = true, last_seen_at = now() WHERE id = v_player.id RETURNING * INTO v_player;
-  RETURN jsonb_build_object('room', to_jsonb(v_room), 'player', to_jsonb(v_player));
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_toggle_ready(p_room_id UUID, p_ready BOOLEAN)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-BEGIN
-  UPDATE public.players
-  SET is_ready = p_ready, last_seen_at = now()
-  WHERE room_id = p_room_id AND auth_uid = auth.uid();
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_heartbeat(p_room_id UUID, p_connected BOOLEAN DEFAULT true)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-BEGIN
-  UPDATE public.players
-  SET is_connected = p_connected, last_seen_at = now()
-  WHERE room_id = p_room_id AND auth_uid = auth.uid();
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_leave_room(p_room_id UUID)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_leaving public.players;
-  v_next public.players;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RETURN; END IF;
-  SELECT * INTO v_leaving FROM public.players WHERE room_id = p_room_id AND auth_uid = v_uid;
-  IF NOT FOUND THEN RETURN; END IF;
-
-  IF v_room.status = 'waiting' THEN
-    DELETE FROM public.players WHERE id = v_leaving.id;
-  ELSE
-    UPDATE public.players SET is_connected = false, is_host = false WHERE id = v_leaving.id;
-  END IF;
-
-  IF v_leaving.is_host THEN
-    SELECT * INTO v_next FROM public.players
-    WHERE room_id = p_room_id AND id <> v_leaving.id AND is_connected = true
-    ORDER BY joined_at ASC LIMIT 1;
-
-    IF FOUND THEN
-      UPDATE public.players SET is_host = true WHERE id = v_next.id;
-      UPDATE public.rooms SET host_player_id = v_next.id, host_auth_uid = v_next.auth_uid WHERE id = p_room_id;
-    ELSE
-      IF v_room.status = 'waiting' THEN
-        UPDATE public.rooms SET status = 'closed' WHERE id = p_room_id;
-      END IF;
-    END IF;
-  END IF;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_claim_host_if_offline(p_room_id UUID)
-RETURNS BOOLEAN
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_host public.players;
-  v_me public.players;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RETURN false; END IF;
-  SELECT * INTO v_me FROM public.players WHERE room_id = p_room_id AND auth_uid = v_uid;
-  IF NOT FOUND THEN RAISE EXCEPTION 'คุณไม่ได้อยู่ในห้องนี้'; END IF;
-
-  SELECT * INTO v_host FROM public.players WHERE id = v_room.host_player_id;
-  IF FOUND AND v_host.is_connected AND v_host.last_seen_at > now() - INTERVAL '25 seconds' THEN
-    RAISE EXCEPTION 'Host ยังออนไลน์อยู่';
-  END IF;
-
-  UPDATE public.players SET is_host = false WHERE room_id = p_room_id;
-  UPDATE public.players SET is_host = true, is_connected = true, last_seen_at = now() WHERE id = v_me.id;
-  UPDATE public.rooms SET host_player_id = v_me.id, host_auth_uid = v_uid WHERE id = p_room_id;
-  RETURN true;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_start_game(p_room_id UUID)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_pl RECORD;
-  v_size INT;
-  v_board JSONB;
-  v_first_chant TEXT;
-  v_call_id UUID;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบห้อง'; END IF;
-  IF v_room.host_auth_uid <> v_uid THEN RAISE EXCEPTION 'เฉพาะ Host เท่านั้นที่เริ่มเกมได้'; END IF;
-  IF v_room.status <> 'waiting' THEN RAISE EXCEPTION 'เกมไม่ได้อยู่ในสถานะรอเริ่ม'; END IF;
-
-  v_size := GREATEST(3, LEAST(4, COALESCE((v_room.settings->>'boardSize')::INT, 4)));
-
-  DELETE FROM public.boards WHERE room_id = p_room_id;
-  DELETE FROM public.calls WHERE room_id = p_room_id;
-  DELETE FROM public.marks WHERE room_id = p_room_id;
-  DELETE FROM public.game_results WHERE room_id = p_room_id;
-
-  -- Generate distinct random boards server-side for every player
-  FOR v_pl IN SELECT * FROM public.players WHERE room_id = p_room_id LOOP
-    SELECT jsonb_agg(
-      jsonb_build_object('index', idx - 1, 'chant_id', c.id, 'chant_name', c.name)
-      ORDER BY idx
-    )
-    INTO v_board
-    FROM (
-      SELECT id, name, row_number() OVER () AS idx
-      FROM (SELECT id, name FROM public.chants ORDER BY random() LIMIT (v_size * v_size)) sub
-    ) c;
-
-    INSERT INTO public.boards (room_id, player_id, board_size, board_data)
-    VALUES (p_room_id, v_pl.id, v_size, v_board);
-
-    UPDATE public.players
-    SET marked_count = 0, bingo_lines = 0, status_label = 'กำลังแข่งขัน'
-    WHERE id = v_pl.id;
-  END LOOP;
-
-  -- Immediately draw Call #1
-  SELECT id INTO v_first_chant FROM public.chants ORDER BY random() LIMIT 1;
-  INSERT INTO public.calls (room_id, chant_id, call_order)
-  VALUES (p_room_id, v_first_chant, 1)
-  RETURNING id INTO v_call_id;
-
-  UPDATE public.rooms
-  SET status = 'playing',
-      started_at = now(),
-      ended_at = NULL,
-      current_call_id = v_call_id,
-      last_call_at = now()
-  WHERE id = p_room_id;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_call_next_chant(p_room_id UUID, p_force_manual BOOLEAN DEFAULT true)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_next_chant public.chants;
-  v_next_order INT;
-  v_call public.calls;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบห้อง'; END IF;
-  IF v_room.host_auth_uid <> v_uid THEN RAISE EXCEPTION 'เฉพาะ Host เท่านั้นที่เรียกชื่อฉันท์ได้'; END IF;
-  IF v_room.status <> 'playing' THEN RAISE EXCEPTION 'เกมไม่ได้อยู่ในสถานะกำลังเล่น'; END IF;
-
-  IF NOT p_force_manual THEN
-    IF NOT v_room.auto_call_enabled THEN
-      RETURN jsonb_build_object('skipped', true, 'reason', 'auto_disabled');
-    END IF;
-    IF v_room.last_call_at IS NOT NULL AND now() < v_room.last_call_at + make_interval(secs => GREATEST(5, v_room.auto_call_interval_sec - 1)) THEN
-      RETURN jsonb_build_object('skipped', true, 'reason', 'interval_not_elapsed');
-    END IF;
-  END IF;
-
-  SELECT c.* INTO v_next_chant
-  FROM public.chants c
-  WHERE NOT EXISTS (
-    SELECT 1 FROM public.calls ca WHERE ca.room_id = p_room_id AND ca.chant_id = c.id
-  )
-  ORDER BY random()
-  LIMIT 1;
-
-  IF NOT FOUND THEN
-    RETURN jsonb_build_object('exhausted', true);
-  END IF;
-
-  SELECT COALESCE(MAX(call_order), 0) + 1 INTO v_next_order FROM public.calls WHERE room_id = p_room_id;
-
-  INSERT INTO public.calls (room_id, chant_id, call_order)
-  VALUES (p_room_id, v_next_chant.id, v_next_order)
-  RETURNING * INTO v_call;
-
-  UPDATE public.rooms
-  SET current_call_id = v_call.id, last_call_at = now()
-  WHERE id = p_room_id;
-
-  RETURN jsonb_build_object('exhausted', false, 'call', to_jsonb(v_call), 'chant', to_jsonb(v_next_chant));
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_update_caller_settings(
-  p_room_id UUID,
-  p_auto_enabled BOOLEAN,
-  p_interval_sec INT,
-  p_paused BOOLEAN DEFAULT NULL
-)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND OR v_room.host_auth_uid <> v_uid THEN RAISE EXCEPTION 'ไม่มีสิทธิ์ Host'; END IF;
-
-  UPDATE public.rooms
-  SET auto_call_enabled = p_auto_enabled,
-      auto_call_interval_sec = GREATEST(10, LEAST(30, p_interval_sec)),
-      status = CASE
-        WHEN p_paused IS TRUE AND status = 'playing' THEN 'paused'
-        WHEN p_paused IS FALSE AND status = 'paused' THEN 'playing'
-        ELSE status
-      END
-  WHERE id = p_room_id;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_mark_cell(p_room_id UUID, p_chant_id TEXT)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-  v_player public.players;
-  v_board public.boards;
-  v_size INT;
-  v_marked_chants TEXT[];
-  v_marked_count INT;
-  v_lines_done INT := 0;
-  v_near_bingo BOOLEAN := false;
-  v_hits INT;
-  v_cell_chant TEXT;
-  v_win_cond TEXT;
-  v_won BOOLEAN := false;
-  v_status_lbl TEXT := 'กำลังแข่งขัน';
-  r INT;
-  c INT;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบห้อง'; END IF;
-  IF v_room.status <> 'playing' THEN RAISE EXCEPTION 'ไม่สามารถทำเครื่องหมายได้ในสถานะนี้'; END IF;
-
-  SELECT * INTO v_player FROM public.players WHERE room_id = p_room_id AND auth_uid = v_uid;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบผู้เล่นในห้องนี้'; END IF;
-
-  SELECT * INTO v_board FROM public.boards WHERE room_id = p_room_id AND player_id = v_player.id;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบกระดานของคุณ'; END IF;
-
-  -- Verify chant exists on THIS player's board
-  IF NOT EXISTS (
-    SELECT 1 FROM jsonb_array_elements(v_board.board_data) elem WHERE elem->>'chant_id' = p_chant_id
-  ) THEN
-    RAISE EXCEPTION 'ชื่อฉันท์นี้ไม่อยู่บนกระดานของคุณ';
-  END IF;
-
-  -- Verify chant WAS ACTUALLY CALLED by server
-  IF NOT EXISTS (
-    SELECT 1 FROM public.calls WHERE room_id = p_room_id AND chant_id = p_chant_id
-  ) THEN
-    RAISE EXCEPTION 'ชื่อฉันท์นี้ยังไม่ถูกประกาศ';
-  END IF;
-
-  INSERT INTO public.marks (room_id, player_id, chant_id)
-  VALUES (p_room_id, v_player.id, p_chant_id)
-  ON CONFLICT (room_id, player_id, chant_id) DO NOTHING;
-
-  SELECT ARRAY_AGG(chant_id) INTO v_marked_chants
-  FROM public.marks WHERE room_id = p_room_id AND player_id = v_player.id;
-  v_marked_count := COALESCE(array_length(v_marked_chants, 1), 0);
-  v_size := v_board.board_size;
-
-  -- Rows
-  FOR r IN 0..(v_size - 1) LOOP
-    v_hits := 0;
-    FOR c IN 0..(v_size - 1) LOOP
-      v_cell_chant := v_board.board_data -> (r * v_size + c) ->> 'chant_id';
-      IF v_cell_chant = ANY(v_marked_chants) THEN v_hits := v_hits + 1; END IF;
-    END LOOP;
-    IF v_hits = v_size THEN v_lines_done := v_lines_done + 1;
-    ELSIF v_hits = v_size - 1 THEN v_near_bingo := true;
-    END IF;
-  END LOOP;
-
-  -- Columns
-  FOR c IN 0..(v_size - 1) LOOP
-    v_hits := 0;
-    FOR r IN 0..(v_size - 1) LOOP
-      v_cell_chant := v_board.board_data -> (r * v_size + c) ->> 'chant_id';
-      IF v_cell_chant = ANY(v_marked_chants) THEN v_hits := v_hits + 1; END IF;
-    END LOOP;
-    IF v_hits = v_size THEN v_lines_done := v_lines_done + 1;
-    ELSIF v_hits = v_size - 1 THEN v_near_bingo := true;
-    END IF;
-  END LOOP;
-
-  -- Diagonal 1
-  v_hits := 0;
-  FOR r IN 0..(v_size - 1) LOOP
-    v_cell_chant := v_board.board_data -> (r * v_size + r) ->> 'chant_id';
-    IF v_cell_chant = ANY(v_marked_chants) THEN v_hits := v_hits + 1; END IF;
-  END LOOP;
-  IF v_hits = v_size THEN v_lines_done := v_lines_done + 1;
-  ELSIF v_hits = v_size - 1 THEN v_near_bingo := true;
-  END IF;
-
-  -- Diagonal 2
-  v_hits := 0;
-  FOR r IN 0..(v_size - 1) LOOP
-    v_cell_chant := v_board.board_data -> (r * v_size + (v_size - 1 - r)) ->> 'chant_id';
-    IF v_cell_chant = ANY(v_marked_chants) THEN v_hits := v_hits + 1; END IF;
-  END LOOP;
-  IF v_hits = v_size THEN v_lines_done := v_lines_done + 1;
-  ELSIF v_hits = v_size - 1 THEN v_near_bingo := true;
-  END IF;
-
-  v_win_cond := COALESCE(v_room.settings->>'winCondition', '1-line');
-  IF v_win_cond = 'full-house' THEN v_won := (v_marked_count >= v_size * v_size);
-  ELSIF v_win_cond = '4-line' THEN v_won := (v_lines_done >= 4);
-  ELSIF v_win_cond = '2-line' THEN v_won := (v_lines_done >= 2);
-  ELSE v_won := (v_lines_done >= 1);
-  END IF;
-
-  IF v_won THEN v_status_lbl := 'ชนะการแข่งขัน';
-  ELSIF v_lines_done > 0 THEN v_status_lbl := 'BINGO แล้ว';
-  ELSIF v_near_bingo THEN v_status_lbl := 'ใกล้ BINGO';
-  END IF;
-
-  UPDATE public.players
-  SET marked_count = v_marked_count, bingo_lines = v_lines_done, status_label = v_status_lbl, last_seen_at = now()
-  WHERE id = v_player.id;
-
-  IF v_won THEN
-    UPDATE public.rooms SET status = 'finished', ended_at = now() WHERE id = p_room_id AND status = 'playing';
-    PERFORM public._finalize_room_results(p_room_id, v_player.id);
-  END IF;
-
-  RETURN jsonb_build_object(
-    'marked_count', v_marked_count,
-    'bingo_lines', v_lines_done,
-    'won', v_won
-  );
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_end_game(p_room_id UUID)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RETURN; END IF;
-  IF v_room.host_auth_uid <> v_uid THEN RAISE EXCEPTION 'เฉพาะ Host เท่านั้นที่จบเกมได้'; END IF;
-  IF v_room.status IN ('finished', 'closed') THEN RETURN; END IF;
-
-  UPDATE public.rooms SET status = 'finished', ended_at = now() WHERE id = p_room_id;
-  PERFORM public._finalize_room_results(p_room_id, NULL);
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION public.rpc_play_again(p_room_id UUID)
-RETURNS VOID
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  v_uid UUID := auth.uid();
-  v_room public.rooms;
-BEGIN
-  SELECT * INTO v_room FROM public.rooms WHERE id = p_room_id FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'ไม่พบห้อง'; END IF;
-  IF v_room.host_auth_uid <> v_uid THEN RAISE EXCEPTION 'เฉพาะ Host เท่านั้นที่เริ่มรอบใหม่ได้'; END IF;
-
-  DELETE FROM public.boards WHERE room_id = p_room_id;
-  DELETE FROM public.calls WHERE room_id = p_room_id;
-  DELETE FROM public.marks WHERE room_id = p_room_id;
-  DELETE FROM public.game_results WHERE room_id = p_room_id;
-
-  UPDATE public.players
-  SET is_ready = is_host, marked_count = 0, bingo_lines = 0, status_label = 'กำลังแข่งขัน'
-  WHERE room_id = p_room_id;
-
-  UPDATE public.rooms
-  SET status = 'waiting', current_call_id = NULL, started_at = NULL, ended_at = NULL, last_call_at = NULL
-  WHERE id = p_room_id;
-END;
-$$;`;
-
-      /* ========================================================================
-         STATE & REALTIME SUBSCRIPTIONS
-         ======================================================================== */
-      const state = {
-        supabase: null,
-        sbConnected: false,
-        sbDiag: { authOk: false, dbOk: false, errors: [] },
-        authUid: null,
-
-        currentView: 'landing',
-        createAvatarId: AVATARS[0].id,
-        joinAvatarId: AVATARS[1].id,
-
-        libraryQuery: '',
-        libraryFilter: 'ALL',
-
-        room: null,
-        me: null,
-        players: [],
-        board: null, // { board_size, board_data }
-        calls: [],
-        marks: new Set(), // chant_id set for current player
-        results: [],
-
-        realtimeChannel: null,
-        presenceState: {},
-        heartbeatTimer: null,
-        autoCallTimer: null,
-        playClockTimer: null,
-
-        // Speech Synthesis State
-        voice: {
-          muted: localStorage.getItem(LOCAL_PREFS.SOUND_MUTED) === 'true',
-          rate: Number(localStorage.getItem(LOCAL_PREFS.VOICE_RATE) || '0.95'),
-          vol: Number(localStorage.getItem(LOCAL_PREFS.VOICE_VOL) || '1'),
-          uri: localStorage.getItem(LOCAL_PREFS.VOICE_URI) || '',
-          unlocked: false,
-          lastSpokenCallId: null,
-          voices: []
-        }
-      };
-
-      /* ========================================================================
-         HELPERS
-         ======================================================================== */
-      function escapeHTML(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      const SIZE = 4, KEY = 'sp_offline_board_v2';
+      const NAMES = ['อินทรวิเชียรฉันท์ 11', 'โตฏกฉันท์ 12', 'ภุชงคประยาตฉันท์ 12', 'วสันตดิลกฉันท์ 14', 'มาลินีฉันท์ 15', 'อุปชาติฉันท์ 11', 'อุเปนทรวิเชียรฉันท์ 11', 'สัททุลวิกกีฬิตฉันท์ 19', 'สัทธราฉันท์ 21', 'กมลฉันท์ 12', 'วงสัฏฐฉันท์ 12', 'อีทิสังฉันท์ 20', 'อุปัฏฐิตาฉันท์ 11', 'มาณวกฉันท์ 8', 'จิตรปทาฉันท์ 8', 'นันททายีฉันท์ 16', 'ปัฐยาวัตฉันท์ 8', 'อาขยานิกาฉันท์ 11', 'รุจิราฉันท์ 11'];
+      const CHANTS = NAMES.map((name, i) => ({ id: 'c' + i, name, hue: (i * 47) % 360 }));
+      const byId = id => CHANTS.find(c => c.id === id);
+      // ลำดับการเรียกฉันท์ "คงที่" ทุกเกม (ตามลำดับในรายการนี้)
+      const CALL_ORDER = CHANTS.map(c => c.id);
+
+      const st = { board: [], marks: new Set(), bingo: false };
+      const game = { active: false, called: [] };
+      const $ = id => document.getElementById(id);
+
+      function toast(msg, type) { const el = document.createElement('div'); el.className = 'toast ' + (type || ''); el.textContent = msg; $('toasts').appendChild(el); setTimeout(() => el.remove(), 3000) }
+
+      function confetti(ms) {
+        const cv = $('confetti'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+        const cols = ['#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#ef4444'];
+        const ps = Array.from({ length: 110 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .3, w: 6 + Math.random() * 6, h: 8 + Math.random() * 6, vx: (Math.random() - .5) * 3, vy: 2.5 + Math.random() * 3.5, r: Math.random() * 360, vr: (Math.random() - .5) * 8, c: cols[Math.floor(Math.random() * cols.length)] }));
+        const end = performance.now() + ms;
+        (function f(t) {
+          ctx.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore() });
+          if (t < end) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height)
+        })(performance.now());
       }
 
-      function renderAvatarSVG(avatarId, size = 20) {
-        const av = AVATARS.find((a) => a.id === avatarId) || AVATARS[0];
-        return `
-          <span class="avatar-chip" style="width:${size + 12}px; height:${size + 12}px; background:${av.bg}; color:${av.fg};" title="${escapeHTML(av.label)}">
-            <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${av.path}</svg>
-          </span>
-        `;
+      /* เสียงพูด */
+      const hasTTS = 'speechSynthesis' in window; let voice = null;
+      function loadVoice() {
+        if (!hasTTS) return;
+        const th = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('th'));
+        const score = v => (/premium|enhanced|google|natural|neural/i.test(v.name) ? 2 : 0) + (/kanya|narisa|achara|pattara/i.test(v.name) ? 1 : 0);
+        voice = th.sort((a, b) => score(b) - score(a))[0] || null
       }
-
-      function showToast(msg, type = 'info') {
-        const stack = document.getElementById('toast-stack');
-        if (!stack) return;
-        const el = document.createElement('div');
-        el.className = `toast ${type}`;
-        el.textContent = msg;
-        stack.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.2s';
-          setTimeout(() => el.remove(), 220);
-        }, 3200);
+      if (hasTTS) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice }
+      function stopSpeech() { if (hasTTS) speechSynthesis.cancel() }
+      const NUM = { 8: 'แปด', 11: 'สิบเอ็ด', 12: 'สิบสอง', 14: 'สิบสี่', 15: 'สิบห้า', 16: 'สิบหก', 19: 'สิบเก้า', 20: 'ยี่สิบ', 21: 'ยี่สิบเอ็ด' };
+      const RATES = [{ r: .7, l: '🐢 ช้ามาก' }, { r: .82, l: '🚶 ช้า' }, { r: 1, l: '🏃 ปกติ' }]; let rateIdx = 1;
+      function speak(t) {
+        if (!hasTTS) return;
+        if (!voice) loadVoice();
+        const text = t.replace(/\s(\d+)/, (m, n) => ', ' + (NUM[n] || n));
+        speechSynthesis.cancel();
+        setTimeout(() => { const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; if (voice) u.voice = voice; u.rate = RATES[rateIdx].r; u.pitch = 1; u.volume = 1; speechSynthesis.speak(u) }, 80)
       }
+      function speakLast() { const id = game.called[game.called.length - 1]; if (id) speak(byId(id).name) }
 
-      function formatMMSS(sec) {
-        const s = Math.max(0, Math.floor(sec));
-        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      /* สลับหน้า */
+      function show(view) { ['home', 'library', 'game'].forEach(v => $(v).classList.toggle('active', v === view)); scrollTo(0, 0) }
+
+      /* กระดาน (สุ่มเฉพาะกระดาน) */
+      function randomBoard() {
+        const ids = CHANTS.map(c => c.id);
+        for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[ids[i], ids[j]] = [ids[j], ids[i]] }
+        return ids.slice(0, SIZE * SIZE);
       }
-
-      function launchConfetti(durationMs = 3000) {
-        const canvas = document.getElementById('confetti-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colors = ['#B9A7E8', '#8F7ACB', '#82B99A', '#D990A0', '#EED39A'];
-        const pieces = Array.from({ length: 90 }, () => ({
-          x: Math.random() * canvas.width,
-          y: -20 - Math.random() * canvas.height * 0.25,
-          w: 6 + Math.random() * 5,
-          h: 8 + Math.random() * 5,
-          vx: (Math.random() - 0.5) * 3,
-          vy: 2.4 + Math.random() * 3.4,
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 6,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        }));
-        const end = performance.now() + durationMs;
-        function frame(now) {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach((p) => {
-            p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          });
-          if (now < end) requestAnimationFrame(frame);
-          else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        requestAnimationFrame(frame);
-      }
-
-      /* ========================================================================
-         WEB SPEECH API (THAI ANNOUNCEMENTS: th-TH)
-         ======================================================================== */
-      function loadThaiVoices() {
-        if (!('speechSynthesis' in window)) return;
-        const all = window.speechSynthesis.getVoices();
-        const th = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith('th'));
-        state.voice.voices = th.length > 0 ? th : all;
-        const sel = document.getElementById('voice-select');
-        if (!sel) return;
-        if (state.voice.voices.length === 0) {
-          sel.innerHTML = `<option value="">ใช้เสียงเริ่มต้นของอุปกรณ์ (th-TH)</option>`;
-          return;
-        }
-        sel.innerHTML = state.voice.voices.map((v) =>
-          `<option value="${escapeHTML(v.voiceURI)}" ${v.voiceURI === state.voice.uri ? 'selected' : ''}>${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`
-        ).join('');
-      }
-
-      function unlockSpeechAudio() {
-        state.voice.unlocked = true;
-        document.getElementById('audio-autoplay-banner')?.classList.add('hidden');
-        if ('speechSynthesis' in window) {
-          try {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance('เปิดใช้งานเสียงประกาศแล้ว');
-            u.lang = 'th-TH';
-            u.volume = state.voice.muted ? 0 : Math.min(1, state.voice.vol);
-            u.rate = state.voice.rate;
-            window.speechSynthesis.speak(u);
-          } catch { }
-        }
-        showToast('เปิดใช้งานเสียงประกาศภาษาไทยแล้ว', 'success');
-      }
-
-      function announceChantVoice(callOrder, chantName, force = false) {
-        if (state.voice.muted && !force) return;
-        if (!('speechSynthesis' in window)) return;
+      function save() { try { localStorage.setItem(KEY, JSON.stringify({ board: st.board, marks: [...st.marks] })) } catch (e) { } }
+      function load() {
         try {
-          window.speechSynthesis.cancel();
-          const text = `ประกาศฉันท์ลำดับที่ ${callOrder} ... ${chantName}`;
-          const utt = new SpeechSynthesisUtterance(text);
-          utt.lang = 'th-TH';
-          utt.rate = state.voice.rate;
-          utt.volume = state.voice.muted ? 0 : state.voice.vol;
-          if (state.voice.uri) {
-            const matched = state.voice.voices.find((v) => v.voiceURI === state.voice.uri);
-            if (matched) utt.voice = matched;
+          const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (s && Array.isArray(s.board) && s.board.length === SIZE * SIZE && new Set(s.board).size === s.board.length && s.board.every(id => byId(id))) {
+            st.board = s.board; st.marks = new Set((s.marks || []).filter(id => s.board.includes(id))); return true
           }
-          const badge = document.getElementById('voice-speaking-badge');
-          utt.onstart = () => badge?.classList.remove('hidden');
-          utt.onend = () => badge?.classList.add('hidden');
-          utt.onerror = () => {
-            badge?.classList.add('hidden');
-            if (!state.voice.unlocked) {
-              document.getElementById('audio-autoplay-banner')?.classList.remove('hidden');
-            }
-          };
-          window.speechSynthesis.speak(utt);
-        } catch {
-          document.getElementById('audio-autoplay-banner')?.classList.remove('hidden');
-        }
+        } catch (e) { }
+        return false;
       }
-
-      function updateNavSoundIcon() {
-        const btn = document.getElementById('nav-sound-btn');
-        if (btn) {
-          btn.innerHTML = !state.voice.muted
-            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`
-            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
-        }
-        const muteBtn = document.getElementById('voice-mute-btn');
-        if (muteBtn) muteBtn.textContent = state.voice.muted ? 'เปิดเสียง' : 'ปิดเสียง';
+      function lines() {
+        const win = new Set(); let n = 0;
+        const chk = idx => { if (idx.every(i => st.marks.has(st.board[i]))) { n++; idx.forEach(i => win.add(i)) } };
+        for (let r = 0; r < SIZE; r++)chk(Array.from({ length: SIZE }, (_, c) => r * SIZE + c));
+        for (let c = 0; c < SIZE; c++)chk(Array.from({ length: SIZE }, (_, r) => r * SIZE + c));
+        chk(Array.from({ length: SIZE }, (_, i) => i * SIZE + i));
+        chk(Array.from({ length: SIZE }, (_, i) => i * SIZE + SIZE - 1 - i));
+        return { win, n };
       }
-
-      /* ========================================================================
-         SUPABASE CLIENT & ANONYMOUS AUTHENTICATION
-         ======================================================================== */
-      function getSavedSupabaseCreds() {
-        const url = localStorage.getItem(LOCAL_PREFS.SB_URL) || DEFAULT_SUPABASE_URL || '';
-        const key = localStorage.getItem(LOCAL_PREFS.SB_KEY) || DEFAULT_SUPABASE_PUBLISHABLE_KEY || '';
-        return { url: url.trim(), key: key.trim() };
-      }
-
-      async function initSupabase() {
-        const { url, key } = getSavedSupabaseCreds();
-        const pill = document.getElementById('backend-status-pill');
-        const banner = document.getElementById('global-supabase-banner');
-        const bTitle = document.getElementById('global-supabase-banner-title');
-        const bDesc = document.getElementById('global-supabase-banner-desc');
-
-        if (!url || !key || typeof window.supabase === 'undefined') {
-          state.sbConnected = false;
-          state.sbDiag = { authOk: false, dbOk: false, errors: ['ยังไม่ได้กรอก Project URL หรือ Publishable Key'] };
-          pill.textContent = 'Supabase: ยังไม่ตั้งค่า';
-          pill.className = 'pill pill-yellow';
-          if (bTitle) bTitle.textContent = 'ยังไม่ได้ตั้งค่า Supabase URL และ Publishable Key';
-          if (bDesc) bDesc.textContent = 'กดปุ่ม "ดู SQL & วิธีตั้งค่า" เพื่อกรอก URL/Key และรันสคริปต์ SQL';
-          banner.classList.remove('hidden');
-          return false;
-        }
-
-        try {
-          state.supabase = window.supabase.createClient(url, key, {
-            realtime: { params: { eventsPerSecond: 10 } }
-          });
-
-          const missingSteps = [];
-          let authOk = false;
-          let dbOk = false;
-
-          // 1. Check Anonymous Auth
-          const { data: sessionData } = await state.supabase.auth.getSession();
-          if (sessionData?.session?.user) {
-            state.authUid = sessionData.session.user.id;
-            authOk = true;
-          } else {
-            const { data: anonData, error: anonErr } = await state.supabase.auth.signInAnonymously();
-            if (anonErr) {
-              const msg = String(anonErr.message || anonErr.code || '');
-              if (msg.includes('anonymous') || anonErr.status === 422) {
-                missingSteps.push('เปิด "Allow anonymous sign-ins" (Supabase > Authentication > Sign In / Providers)');
-              } else {
-                missingSteps.push('Anonymous Auth: ' + msg);
-              }
-            } else {
-              state.authUid = anonData.user.id;
-              authOk = true;
-            }
-          }
-
-          // 2. Check Schema (chants table)
-          const { error: pingErr } = await state.supabase.from('chants').select('id').limit(1);
-          if (pingErr) {
-            const pMsg = String(pingErr.message || pingErr.code || '');
-            if (pMsg.includes('chants') || pingErr.code === 'PGRST205' || pingErr.code === '42P01') {
-              missingSteps.push('รันสคริปต์ SQL Setup ใน Supabase > SQL Editor เพื่อสร้างตารางเกม');
-            } else {
-              missingSteps.push('Database: ' + pMsg);
-            }
-          } else {
-            dbOk = true;
-          }
-
-          state.sbDiag = { authOk, dbOk, errors: missingSteps };
-
-          if (missingSteps.length > 0) {
-            state.sbConnected = false;
-            pill.textContent = 'Supabase: รอตั้งค่า Dashboard';
-            pill.className = 'pill pill-yellow';
-            if (bTitle) bTitle.textContent = 'เชื่อมต่อ Supabase URL & Key แล้ว — เหลือตั้งค่าบน Supabase Dashboard:';
-            if (bDesc) bDesc.textContent = missingSteps.map((s, i) => `${i + 1}) ${s}`).join('  •  ');
-            banner.classList.remove('hidden');
-            return false;
-          }
-
-          state.sbConnected = true;
-          pill.textContent = 'Supabase: เชื่อมต่อแล้ว';
-          pill.className = 'pill pill-success';
-          banner.classList.add('hidden');
-          return true;
-        } catch (err) {
-          console.error('Supabase init error:', err);
-          state.sbConnected = false;
-          state.sbDiag = { authOk: false, dbOk: false, errors: [err?.message || 'เชื่อมต่อไม่สำเร็จ'] };
-          pill.textContent = 'Supabase: เชื่อมต่อไม่สำเร็จ';
-          pill.className = 'pill pill-danger';
-          if (bTitle) bTitle.textContent = 'ไม่สามารถเชื่อมต่อ Supabase ได้';
-          if (bDesc) bDesc.textContent = err?.message || 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตหรือค่า URL/Key';
-          banner.classList.remove('hidden');
-          return false;
-        }
-      }
-
-      function renderSupabaseDiagHTML() {
-        const d = state.sbDiag || { authOk: false, dbOk: false, errors: [] };
-        return `
-          <div class="alert-banner ${state.sbConnected ? 'ok' : 'warn'}" style="margin-bottom:14px; display:block;">
-            <strong class="font-head">${state.sbConnected ? 'เชื่อมต่อ Supabase สำเร็จพร้อมใช้งาน' : 'สถานะการตรวจสอบ Supabase ปัจจุบัน'}</strong>
-            <div style="margin-top:6px; font-size:0.86rem; display:grid; gap:4px;">
-              <div>1. Anonymous Sign-Ins: <strong>${d.authOk ? 'เปิดใช้งานแล้ว (ผ่าน)' : 'ยังไม่ได้เปิดใช้งานใน Supabase Dashboard'}</strong></div>
-              <div>2. ตารางฐานข้อมูล (SQL Setup): <strong>${d.dbOk ? 'สร้างตารางแล้ว (ผ่าน)' : 'ยังไม่พบตาราง (ต้องรัน SQL ด้านล่างใน SQL Editor)'}</strong></div>
-            </div>
-          </div>
-        `;
-      }
-
-      function openSupabaseSetupModal() {
-        const { url, key } = getSavedSupabaseCreds();
-        openModal('ตั้งค่า Supabase Realtime Backend', `
-          <div id="sb-diag-box">${renderSupabaseDiagHTML()}</div>
-          <p class="caption" style="margin-bottom:12px;">
-            ระบบใช้ <strong>Supabase Database + Realtime + Anonymous Auth + RLS</strong> (ใช้เฉพาะ Project URL และ Publishable/Anon Key ฝั่ง Client — ห้ามใส่ Service Role Key)
-          </p>
-          <form id="sb-config-form">
-            <div class="form-group">
-              <label class="form-label" for="sb-url-input">Supabase Project URL</label>
-              <input id="sb-url-input" type="url" class="input" value="${escapeHTML(url)}" placeholder="https://xxxxxxxx.supabase.co" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="sb-key-input">Supabase Publishable / Anon Key</label>
-              <input id="sb-key-input" type="text" class="input" value="${escapeHTML(key)}" placeholder="eyJ... หรือ sb_publishable_..." required />
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-              <button type="submit" class="btn btn-primary">บันทึกและเชื่อมต่อ</button>
-              <button type="button" class="btn btn-secondary" id="sb-copy-sql-btn">คัดลอก SQL Setup ทั้งหมด</button>
-            </div>
-          </form>
-
-          <div class="soft-box" style="margin-bottom:12px; font-size:0.84rem;">
-            <strong>ขั้นตอนการตั้งค่าบน Supabase Dashboard:</strong>
-            <ol style="padding-left:18px; margin-top:6px;">
-              <li>เปิดเมนู <strong>Authentication &gt; Sign In / Providers</strong> (หรือ Configuration) แล้วเปิดสวิตช์ <strong>Allow anonymous sign-ins</strong> และกด Save</li>
-              <li>เปิดเมนู <strong>SQL Editor &gt; New query</strong> แล้วกดปุ่ม <strong>"คัดลอก SQL Setup ทั้งหมด"</strong> ด้านบนไปวางแล้วกด <strong>Run</strong></li>
-              <li>กลับมากดปุ่ม <strong>"บันทึกและเชื่อมต่อ"</strong> เพื่อเริ่มสร้างห้องแข่งขันออนไลน์</li>
-            </ol>
-          </div>
-          <pre class="sql-pre">${escapeHTML(SUPABASE_SETUP_SQL)}</pre>
-        `, true);
-
-        document.getElementById('sb-copy-sql-btn').onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(SUPABASE_SETUP_SQL);
-            showToast('คัดลอก SQL Script แล้ว นำไปวางใน Supabase SQL Editor ได้เลย', 'success');
-          } catch {
-            showToast('กรุณาคัดลอกจากกล่องข้อความด้านล่าง', 'warn');
-          }
-        };
-
-        document.getElementById('sb-config-form').onsubmit = async (e) => {
-          e.preventDefault();
-          const newUrl = document.getElementById('sb-url-input').value.trim();
-          const newKey = document.getElementById('sb-key-input').value.trim();
-          localStorage.setItem(LOCAL_PREFS.SB_URL, newUrl);
-          localStorage.setItem(LOCAL_PREFS.SB_KEY, newKey);
-          const ok = await initSupabase();
-          const diagBox = document.getElementById('sb-diag-box');
-          if (diagBox) diagBox.innerHTML = renderSupabaseDiagHTML();
-          if (ok) {
-            closeModal();
-            showToast('เชื่อมต่อ Supabase Realtime สำเร็จ!', 'success');
-          } else {
-            showToast(state.sbDiag.errors[0] || 'ยังตั้งค่าบน Supabase Dashboard ไม่ครบ', 'danger');
-          }
-        };
-      }
-
-      /* ========================================================================
-         ROOM STATE SYNCHRONIZATION & REALTIME SUBSCRIPTIONS
-         ======================================================================== */
-      async function refreshFullRoomState() {
-        if (!state.supabase || !state.room) return;
-        const roomId = state.room.id;
-
-        const [roomRes, playersRes, callsRes, boardRes, marksRes, resultsRes] = await Promise.all([
-          state.supabase.from('rooms').select('*').eq('id', roomId).single(),
-          state.supabase.from('players').select('*').eq('room_id', roomId).order('joined_at', { ascending: true }),
-          state.supabase.from('calls').select('*').eq('room_id', roomId).order('call_order', { ascending: true }),
-          state.me ? state.supabase.from('boards').select('*').eq('room_id', roomId).eq('player_id', state.me.id).maybeSingle() : Promise.resolve({ data: null }),
-          state.me ? state.supabase.from('marks').select('chant_id').eq('room_id', roomId).eq('player_id', state.me.id) : Promise.resolve({ data: [] }),
-          state.supabase.from('game_results').select('*').eq('room_id', roomId).order('rank', { ascending: true })
-        ]);
-
-        if (roomRes.data) state.room = roomRes.data;
-        if (playersRes.data) {
-          state.players = playersRes.data;
-          const updatedMe = state.players.find((p) => p.auth_uid === state.authUid);
-          if (updatedMe) state.me = updatedMe;
-        }
-        if (callsRes.data) {
-          const prevCount = state.calls.length;
-          state.calls = callsRes.data;
-          const latest = state.calls[state.calls.length - 1];
-          if (latest && latest.id !== state.voice.lastSpokenCallId && state.calls.length > prevCount && state.room.status === 'playing') {
-            state.voice.lastSpokenCallId = latest.id;
-            const ch = CHANTS_19.find((c) => c.id === latest.chant_id);
-            if (ch) announceChantVoice(latest.call_order, ch.name);
-          }
-        }
-        if (boardRes.data) state.board = boardRes.data;
-        if (marksRes.data) state.marks = new Set(marksRes.data.map((m) => m.chant_id));
-        if (resultsRes.data) state.results = resultsRes.data;
-
-        routeByRoomStatus();
-      }
-
-      function routeByRoomStatus() {
-        if (!state.room) return;
-        const st = state.room.status;
-        if (st === 'closed') {
-          teardownRoomSession();
-          showToast('ห้องนี้ถูกปิดแล้ว', 'warn');
-          navigate('landing');
-          return;
-        }
-        if (st === 'waiting') {
-          if (state.currentView !== 'waiting') navigate('waiting');
-          else renderWaitingRoom();
-        } else if (st === 'playing' || st === 'paused') {
-          if (state.currentView !== 'game') navigate('game');
-          else renderGameRoom();
-        } else if (st === 'finished') {
-          if (state.currentView !== 'result') {
-            launchConfetti(3200);
-            navigate('result');
-          } else {
-            renderResultView();
-          }
-        }
-      }
-
-      async function subscribeToRoom(room) {
-        await unsubscribeRoom();
-        state.room = room;
-        localStorage.setItem(LOCAL_PREFS.LAST_ROOM, room.room_code);
-
-        const channel = state.supabase.channel(`room:${room.id}`, {
-          config: { presence: { key: state.authUid } }
-        });
-
-        channel
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms', filter: `id=eq.${room.id}` }, () => refreshFullRoomState())
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'players', filter: `room_id=eq.${room.id}` }, () => refreshFullRoomState())
-          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'calls', filter: `room_id=eq.${room.id}` }, () => refreshFullRoomState())
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'game_results', filter: `room_id=eq.${room.id}` }, () => refreshFullRoomState())
-          .on('presence', { event: 'sync' }, () => {
-            state.presenceState = channel.presenceState();
-            updateHostDisconnectWarning();
-          })
-          .subscribe(async (status) => {
-            if (status === 'SUBSCRIBED') {
-              await channel.track({ auth_uid: state.authUid, online_at: new Date().toISOString() });
-            }
-          });
-
-        state.realtimeChannel = channel;
-        startRoomLoops();
-        await refreshFullRoomState();
-      }
-
-      async function unsubscribeRoom() {
-        stopRoomLoops();
-        if (state.realtimeChannel && state.supabase) {
-          await state.supabase.removeChannel(state.realtimeChannel);
-          state.realtimeChannel = null;
-        }
-      }
-
-      function teardownRoomSession() {
-        unsubscribeRoom();
-        state.room = null;
-        state.me = null;
-        state.players = [];
-        state.board = null;
-        state.calls = [];
-        state.marks = new Set();
-        state.results = [];
-        localStorage.removeItem(LOCAL_PREFS.LAST_ROOM);
-      }
-
-      function startRoomLoops() {
-        stopRoomLoops();
-        // Heartbeat every 10s
-        state.heartbeatTimer = setInterval(async () => {
-          if (state.supabase && state.room) {
-            await state.supabase.rpc('rpc_heartbeat', { p_room_id: state.room.id, p_connected: true });
-          }
-        }, 10000);
-
-        // Host Auto Call & Play Timer loop (checks server timestamps)
-        state.autoCallTimer = setInterval(async () => {
-          if (!state.room || !state.me) return;
-          updateHostDisconnectWarning();
-
-          if (state.room.status !== 'playing') return;
-
-          // Update play time limit display
-          const playMins = Number(state.room.settings?.playMinutes || 0);
-          if (playMins > 0 && state.room.started_at) {
-            const endAtMs = new Date(state.room.started_at).getTime() + playMins * 60000;
-            const leftSec = Math.max(0, Math.floor((endAtMs - Date.now()) / 1000));
-            const pill = document.getElementById('game-time-limit-pill');
-            if (pill) {
-              pill.classList.remove('hidden');
-              pill.textContent = `เวลาเหลือ ${formatMMSS(leftSec)}`;
-            }
-            if (leftSec <= 0 && state.me.is_host) {
-              await state.supabase.rpc('rpc_end_game', { p_room_id: state.room.id });
-              return;
-            }
-          }
-
-          // Host Auto Call countdown & server-enforced trigger
-          if (state.me.is_host && state.room.auto_call_enabled) {
-            const intervalMs = (state.room.auto_call_interval_sec || 15) * 1000;
-            const lastMs = state.room.last_call_at ? new Date(state.room.last_call_at).getTime() : Date.now();
-            const remainSec = Math.max(0, Math.ceil((lastMs + intervalMs - Date.now()) / 1000));
-            const cdEl = document.getElementById('host-autocall-countdown');
-            if (cdEl) cdEl.textContent = `ประกาศถัดไปใน ${remainSec}s`;
-
-            if (remainSec <= 0) {
-              const { data } = await state.supabase.rpc('rpc_call_next_chant', { p_room_id: state.room.id, p_force_manual: false });
-              if (data?.exhausted) {
-                showToast('เรียกครบทั้ง 19 ชนิดแล้ว', 'warn');
-                await state.supabase.rpc('rpc_update_caller_settings', {
-                  p_room_id: state.room.id,
-                  p_auto_enabled: false,
-                  p_interval_sec: state.room.auto_call_interval_sec || 15
-                });
-              }
-            }
-          }
-        }, 1000);
-      }
-
-      function stopRoomLoops() {
-        if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
-        if (state.autoCallTimer) { clearInterval(state.autoCallTimer); state.autoCallTimer = null; }
-      }
-
-      function updateHostDisconnectWarning() {
-        if (!state.room || !state.me) return;
-        const host = state.players.find((p) => p.id === state.room.host_player_id);
-        let hostOffline = false;
-        if (host && host.id !== state.me.id) {
-          const present = Boolean(state.presenceState[host.auth_uid]?.length);
-          const stale = host.last_seen_at && (Date.now() - new Date(host.last_seen_at).getTime() > 25000);
-          hostOffline = !host.is_connected || (!present && stale);
-        }
-        document.getElementById('wait-host-disconnect-alert')?.classList.toggle('hidden', !hostOffline);
-        document.getElementById('game-host-disconnect-alert')?.classList.toggle('hidden', !hostOffline);
-      }
-
-      /* ========================================================================
-         NAVIGATION & VIEWS
-         ======================================================================== */
-      function navigate(viewId) {
-        document.getElementById('nav-links')?.classList.remove('open');
-        document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
-
-        state.currentView = viewId;
-        document.querySelectorAll('.view-section').forEach((s) => s.classList.toggle('active', s.id === `view-${viewId}`));
-        document.querySelectorAll('.nav-link[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === viewId));
-
-        if (viewId === 'landing') renderLanding();
-        if (viewId === 'create') renderCreateView();
-        if (viewId === 'join') renderJoinView();
-        if (viewId === 'waiting') renderWaitingRoom();
-        if (viewId === 'game') renderGameRoom();
-        if (viewId === 'result') renderResultView();
-        if (viewId === 'library') renderLibraryView();
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function renderLanding() {
-        const mini = document.getElementById('hero-mini-grid');
-        if (mini) {
-          const marked = new Set([0, 5, 10, 15, 2]);
-          const called = new Set([7, 12]);
-          mini.innerHTML = CHANTS_19.slice(0, 16).map((c, idx) => {
-            const cls = marked.has(idx) ? 'marked' : called.has(idx) ? 'called' : '';
-            return `<div class="hero-mini-cell ${cls}">${escapeHTML(c.name.replace(/ฉันท์.*/, ''))}</div>`;
-          }).join('');
-        }
-      }
-
-      function renderCreateView() {
-        const grid = document.getElementById('create-avatar-grid');
-        grid.innerHTML = AVATARS.map((av) => `
-          <button type="button" class="avatar-btn ${av.id === state.createAvatarId ? 'selected' : ''}" data-pick-create-av="${av.id}">
-            ${renderAvatarSVG(av.id, 20)}
-            <span class="caption" style="font-size:0.72rem;">${escapeHTML(av.label)}</span>
-          </button>
-        `).join('');
-      }
-
-      function renderJoinView() {
-        const grid = document.getElementById('join-avatar-grid');
-        grid.innerHTML = AVATARS.map((av) => `
-          <button type="button" class="avatar-btn ${av.id === state.joinAvatarId ? 'selected' : ''}" data-pick-join-av="${av.id}">
-            ${renderAvatarSVG(av.id, 20)}
-            <span class="caption" style="font-size:0.72rem;">${escapeHTML(av.label)}</span>
-          </button>
-        `).join('');
-      }
-
-      function renderWaitingRoom() {
-        const r = state.room;
-        const me = state.me;
-        if (!r || !me) return;
-
-        document.getElementById('wait-room-name-pill').textContent = r.room_name;
-        document.getElementById('wait-room-code').textContent = r.room_code;
-        document.getElementById('wait-player-count').textContent = state.players.length;
-        document.getElementById('wait-max-players').textContent = r.settings?.maxPlayers || 30;
-
-        const qrEl = document.getElementById('wait-qr-svg');
-        const joinUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(r.room_code)}`;
-        if (typeof window.qrcode === 'function') {
-          const qr = window.qrcode(0, 'M');
-          qr.addData(joinUrl);
-          qr.make();
-          qrEl.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
-        } else {
-          qrEl.innerHTML = `<div class="caption">${escapeHTML(r.room_code)}</div>`;
-        }
-
-        const s = r.settings || {};
-        document.getElementById('wait-settings-summary').innerHTML = `
-          <div><strong>ขนาดกระดาน:</strong> ${s.boardSize || 4}×${s.boardSize || 4} ช่อง</div>
-          <div><strong>เงื่อนไขชนะ:</strong> ${escapeHTML(s.winCondition || '1-line')}</div>
-          <div><strong>เวลาเล่น:</strong> ${Number(s.playMinutes) > 0 ? s.playMinutes + ' นาที' : 'ไม่จำกัด'}</div>
-          <div><strong>Auto Call:</strong> ${r.auto_call_enabled ? 'ทุก ' + r.auto_call_interval_sec + ' วินาที' : 'Host กดเอง'}</div>
-        `;
-
-        document.getElementById('wait-players-list').innerHTML = state.players.map((pl) => `
-          <div class="player-row">
-            <div style="display:flex; align-items:center; gap:10px;">
-              ${renderAvatarSVG(pl.avatar, 18)}
-              <div>
-                <strong>${escapeHTML(pl.nickname)}</strong>
-                ${pl.id === me.id ? '<span class="caption"> (คุณ)</span>' : ''}
-                ${pl.is_host ? '<span class="pill" style="margin-left:6px;">Host</span>' : ''}
-              </div>
-            </div>
-            <span class="pill ${pl.is_ready ? 'pill-success' : 'pill-neutral'}">${pl.is_ready ? 'พร้อมเล่น' : 'รอความพร้อม'}</span>
-          </div>
-        `).join('');
-
-        const readyBtn = document.getElementById('wait-toggle-ready-btn');
-        readyBtn.textContent = me.is_ready ? 'ยกเลิกความพร้อม' : 'พร้อมเล่น';
-        readyBtn.className = `btn btn-lg ${me.is_ready ? 'btn-secondary' : 'btn-success'}`;
-
-        const startBtn = document.getElementById('wait-start-game-btn');
-        startBtn.classList.toggle('hidden', !me.is_host);
-      }
-
-      function computeCompletedLineCellIndices(boardData, size, marksSet) {
-        const winCells = new Set();
-        let lineCount = 0;
-        const checkLine = (indices) => {
-          if (indices.every((i) => boardData[i] && marksSet.has(boardData[i].chant_id))) {
-            lineCount += 1;
-            indices.forEach((i) => winCells.add(i));
-          }
-        };
-        for (let r = 0; r < size; r++) {
-          checkLine(Array.from({ length: size }, (_, c) => r * size + c));
-        }
-        for (let c = 0; c < size; c++) {
-          checkLine(Array.from({ length: size }, (_, r) => r * size + c));
-        }
-        checkLine(Array.from({ length: size }, (_, i) => i * size + i));
-        checkLine(Array.from({ length: size }, (_, i) => i * size + (size - 1 - i)));
-        return { winCells, lineCount };
-      }
-
-      function renderGameRoom() {
-        const r = state.room;
-        const me = state.me;
-        if (!r || !me) return;
-
-        document.getElementById('game-room-code-pill').textContent = r.room_code;
-        document.getElementById('game-win-rule-pill').textContent = `กติกา: ${r.settings?.winCondition || '1-line'}`;
-        document.getElementById('game-paused-pill').classList.toggle('hidden', r.status !== 'paused');
-
-        const boardSize = state.board?.board_size || 4;
-        const totalCells = boardSize * boardSize;
-        const boardData = state.board?.board_data || [];
-        const calledSet = new Set(state.calls.map((c) => c.chant_id));
-        const { winCells } = computeCompletedLineCellIndices(boardData, boardSize, state.marks);
-
-        document.getElementById('game-my-stats-label').textContent =
-          `ทำเครื่องหมาย ${me.marked_count}/${totalCells} • ${me.bingo_lines} เส้น`;
-        document.getElementById('board-marked-pill').textContent = `${me.marked_count}/${totalCells} ช่อง`;
-        document.getElementById('board-owner-caption').textContent = `ผู้เล่น: ${me.nickname} • กระดาน ${boardSize}×${boardSize}`;
-
-        // Render Part 1: Board
-        const gridEl = document.getElementById('player-bingo-board');
-        gridEl.className = `board-grid size-${boardSize}`;
-        if (boardData.length === 0) {
-          gridEl.innerHTML = `<div class="caption" style="grid-column:1/-1;">กำลังโหลดกระดาน...</div>`;
-        } else {
-          gridEl.innerHTML = boardData.map((cell, idx) => {
-            const isMarked = state.marks.has(cell.chant_id);
-            const isCalled = calledSet.has(cell.chant_id);
-            const stateCls = isMarked ? 'state-marked' : isCalled ? 'state-called' : 'state-uncalled';
-            const lineCls = winCells.has(idx) ? 'in-bingo-line' : '';
-            const stateTxt = isMarked ? 'ทำเครื่องหมายแล้ว' : isCalled ? 'เรียกแล้ว กดเลย' : 'ยังไม่เรียก';
-            return `
-              <button type="button" class="bingo-cell ${stateCls} ${lineCls}" data-board-chant="${escapeHTML(cell.chant_id)}">
-                ${isMarked ? '<span class="cell-check">✓</span>' : ''}
-                <div class="cell-name">${escapeHTML(cell.chant_name)}</div>
-                <div class="cell-state">${stateTxt}</div>
-              </button>
-            `;
-          }).join('');
-        }
-
-        // Render Part 2: Caller Display
-        const latestCall = state.calls[state.calls.length - 1] || null;
-        const latestChant = latestCall ? CHANTS_19.find((c) => c.id === latestCall.chant_id) : null;
-        document.getElementById('caller-counter-label').textContent =
-          `เรียกแล้ว ${state.calls.length}/19 • เหลือ ${Math.max(0, 19 - state.calls.length)} ชนิด`;
-        document.getElementById('caller-order-label').textContent =
-          latestCall ? `ชื่อฉันท์ที่ถูกเรียก • ลำดับที่ ${latestCall.call_order}` : 'รอเริ่มประกาศชื่อฉันท์';
-        const nameEl = document.getElementById('caller-current-name');
-        const nextTitle = latestChant ? latestChant.name : 'รอ Host ประกาศ';
-        if (nameEl.textContent !== nextTitle) {
-          nameEl.textContent = nextTitle;
-          nameEl.style.animation = 'none';
-          void nameEl.offsetWidth;
-          nameEl.style.animation = '';
-        }
-
-        // Host Controls
-        const hostBox = document.getElementById('host-caller-controls');
-        hostBox.classList.toggle('hidden', !me.is_host);
-        if (me.is_host) {
-          document.getElementById('host-pause-btn').textContent = r.status === 'paused' ? 'เล่นต่อ' : 'หยุดชั่วคราว';
-          document.getElementById('host-autocall-toggle').checked = Boolean(r.auto_call_enabled);
-          document.getElementById('host-autocall-sec').value = String(r.auto_call_interval_sec || 15);
-          document.getElementById('host-next-call-btn').disabled = state.calls.length >= 19 || r.status !== 'playing';
-        }
-
-        // Render Part 3: Live Leaderboard & Call History
-        const sortedPlayers = [...state.players].sort((a, b) =>
-          b.bingo_lines - a.bingo_lines || b.marked_count - a.marked_count || new Date(a.joined_at) - new Date(b.joined_at)
-        );
-        const bingoCount = sortedPlayers.filter((p) => p.bingo_lines > 0).length;
-        document.getElementById('live-bingo-count').textContent = `BINGO: ${bingoCount} คน`;
-
-        document.getElementById('live-leaderboard-list').innerHTML = sortedPlayers.map((pl, idx) => {
-          const stPill = pl.status_label === 'ชนะการแข่งขัน' || pl.status_label === 'BINGO แล้ว'
-            ? 'pill-success'
-            : pl.status_label === 'ใกล้ BINGO'
-              ? 'pill-yellow'
-              : 'pill-neutral';
-          return `
-            <div class="lb-item ${pl.id === me.id ? 'is-me' : ''}">
-              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                <strong class="font-head">#${idx + 1}</strong>
-                ${renderAvatarSVG(pl.avatar, 16)}
-                <div style="min-width:0;">
-                  <div style="font-weight:600; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                    ${escapeHTML(pl.nickname)}${pl.id === me.id ? ' (คุณ)' : ''}
-                  </div>
-                  <div class="caption" style="font-size:0.74rem;">${pl.marked_count} ช่อง • ${pl.bingo_lines} เส้น</div>
-                </div>
-              </div>
-              <span class="pill ${stPill}" style="font-size:0.72rem;">${escapeHTML(pl.status_label)}</span>
-            </div>
-          `;
+      function renderBoard() {
+        const { win, n } = lines();
+        $('marked').textContent = st.marks.size + '/' + (SIZE * SIZE) + ' ช่อง';
+        $('lines').textContent = n + ' เส้นบิงโก';
+        $('banner').classList.toggle('hidden', n === 0);
+        $('board').innerHTML = st.board.map((id, i) => {
+          const c = byId(id), m = st.marks.has(id), called = game.called.includes(id);
+          const cls = ['cell', m ? 'marked' : called ? 'called' : '', win.has(i) ? 'win' : ''].join(' ');
+          return `<button class="${cls}" style="--h:${c.hue}" data-cell="${id}" aria-pressed="${m}">${m ? '<span class="check">✓</span>' : ''}<span class="cell-name">${c.name}</span></button>`;
         }).join('');
-
-        document.getElementById('called-history-count').textContent = state.calls.length;
-        document.getElementById('called-history-list').innerHTML = [...state.calls].reverse().map((ca) => {
-          const ch = CHANTS_19.find((x) => x.id === ca.chant_id);
-          return `<span class="pill pill-neutral">#${ca.call_order} ${escapeHTML(ch ? ch.name : ca.chant_id)}</span>`;
-        }).join('') || `<span class="caption">ยังไม่มีประวัติการเรียก</span>`;
+        return n;
+      }
+      function clickCell(id) {
+        st.marks.has(id) ? st.marks.delete(id) : st.marks.add(id);
+        const n = renderBoard(); save();
+        if (n > 0 && !st.bingo) { st.bingo = true; toast('BINGO! ยินดีด้วย 🎉', 'success'); confetti(2800) }
+        else if (n === 0) st.bingo = false;
       }
 
-      function renderResultView() {
-        const r = state.room;
-        if (!r) return;
+      /* ผู้ประกาศ */
+      function renderCaller() {
+        const last = game.called.length ? byId(game.called[game.called.length - 1]) : null;
+        $('call-name').textContent = last ? last.name : '-';
+        $('status').textContent = game.active ? 'กำลังเล่น' : (game.called.length ? 'จบเกมแล้ว' : 'ยังไม่เริ่มเกม');
+        $('count').textContent = 'เรียกแล้ว ' + game.called.length + '/' + CHANTS.length;
+        $('next-btn').disabled = !game.active || game.called.length >= CHANTS.length;
+        $('end-btn').disabled = !game.active;
+        $('replay-btn').disabled = !game.called.length;
+        $('history').innerHTML = game.called.map(id => { const c = byId(id); return `<span class="pill h" style="--h:${c.hue}">${c.name}</span>` }).join('');
+      }
+      function callNext() {
+        if (!game.active) return;
+        if (game.called.length >= CALL_ORDER.length) { toast('เรียกครบ 19 ชนิดแล้ว', 'warn'); return }
+        game.called.push(CALL_ORDER[game.called.length]); // ลำดับเดิมทุกเกม
+        renderCaller(); renderBoard(); speakLast();
+      }
+      function startGame() {
+        game.called = []; game.active = true;
+        st.board = randomBoard(); st.marks = new Set(); st.bingo = false; save();
+        show('game'); callNext();
+        toast(hasTTS ? 'เริ่มเกมแล้ว! สุ่มกระดานใหม่' : 'เบราว์เซอร์นี้ไม่รองรับเสียงพูด', hasTTS ? 'success' : 'warn');
+      }
+      function endGame() { stopSpeech(); game.active = false; renderCaller(); renderBoard(); toast('จบเกมแล้ว') }
 
-        const standings = state.results.length > 0
-          ? state.results.map((res) => {
-            const pl = state.players.find((p) => p.id === res.player_id) || {};
-            return { ...res, nickname: pl.nickname || '-', avatar: pl.avatar || 'av1', status_label: pl.status_label || '' };
-          })
-          : [...state.players]
-            .sort((a, b) => b.bingo_lines - a.bingo_lines || b.marked_count - a.marked_count)
-            .map((pl, idx) => ({
-              rank: idx + 1,
-              nickname: pl.nickname,
-              avatar: pl.avatar,
-              score: (pl.bingo_lines * 100) + (pl.marked_count * 10) + (idx === 0 ? 50 : 0),
-              marked_count: pl.marked_count,
-              bingo_lines: pl.bingo_lines,
-              is_winner: idx === 0,
-              status_label: pl.status_label
-            }));
-
-        const winner = standings[0] || { nickname: '-', avatar: 'av8', marked_count: 0 };
-        document.getElementById('result-winner-avatar').innerHTML = renderAvatarSVG(winner.avatar, 36);
-        document.getElementById('result-winner-name').textContent = winner.nickname;
-
-        let durText = '-';
-        if (r.started_at && r.ended_at) {
-          durText = formatMMSS((new Date(r.ended_at).getTime() - new Date(r.started_at).getTime()) / 1000);
-        }
-        document.getElementById('result-meta-summary').textContent =
-          `ห้อง ${r.room_code} • ระยะเวลา ${durText} • เรียกฉันท์ไปทั้งหมด ${state.calls.length}/19 ชนิด`;
-
-        document.getElementById('result-play-again-btn').classList.toggle('hidden', !state.me?.is_host);
-
-        document.getElementById('result-standings-tbody').innerHTML = standings.map((s) => `
-          <tr>
-            <td><strong>#${s.rank}</strong></td>
-            <td><div style="display:flex; align-items:center; gap:8px;">${renderAvatarSVG(s.avatar, 16)}<span>${escapeHTML(s.nickname)}</span></div></td>
-            <td><strong>${s.score}</strong></td>
-            <td>${s.marked_count} ช่อง</td>
-            <td>${s.bingo_lines} เส้น</td>
-            <td><span class="pill ${s.is_winner ? 'pill-success' : 'pill-neutral'}">${s.is_winner ? 'ผู้ชนะ' : 'รองชนะเลิศ / ร่วมแข่ง'}</span></td>
-          </tr>
-        `).join('');
-
-        document.getElementById('result-calls-count').textContent = state.calls.length;
-        document.getElementById('result-calls-list').innerHTML = state.calls.map((ca) => {
-          const ch = CHANTS_19.find((x) => x.id === ca.chant_id);
-          return `<span class="pill pill-neutral">#${ca.call_order} ${escapeHTML(ch ? ch.name : ca.chant_id)}</span>`;
-        }).join('');
+      /* คลังฉันท์ */
+      function renderLib() {
+        const q = $('search').value.trim().toLowerCase();
+        $('lib-grid').innerHTML = CHANTS.filter(c => !q || c.name.toLowerCase().includes(q)).map(c => `<div class="lib-item" style="--h:${c.hue}">${c.name}</div>`).join('') || '<p class="caption">ไม่พบฉันท์ที่ค้นหา</p>';
       }
 
-      function renderLibraryView() {
-        const filters = [
-          { key: 'ALL', label: 'ทั้งหมด (19)' },
-          { key: '8', label: '8 คำ' },
-          { key: '11', label: '11 คำ' },
-          { key: '12', label: '12 คำ' },
-          { key: '14-16', label: '14–16 คำ' },
-          { key: '19-21', label: '19–21 คำ' }
-        ];
-        document.getElementById('library-filters').innerHTML = filters.map((f) =>
-          `<button type="button" class="filter-chip ${state.libraryFilter === f.key ? 'active' : ''}" data-lib-f="${f.key}">${f.label}</button>`
-        ).join('');
-
-        const q = state.libraryQuery.trim().toLowerCase();
-        const list = CHANTS_19.filter((c) => {
-          const tOk = !q || c.name.toLowerCase().includes(q) || String(c.syllables).includes(q) || c.prosody.toLowerCase().includes(q);
-          let gOk = true;
-          if (state.libraryFilter === '8') gOk = c.syllables === 8;
-          else if (state.libraryFilter === '11') gOk = c.syllables === 11;
-          else if (state.libraryFilter === '12') gOk = c.syllables === 12;
-          else if (state.libraryFilter === '14-16') gOk = [14, 15, 16].includes(c.syllables);
-          else if (state.libraryFilter === '19-21') gOk = c.syllables >= 19;
-          return tOk && gOk;
+      function init() {
+        $('deco').innerHTML = Array.from({ length: 8 }, (_, i) => `<span style="--h:${i * 47};animation-delay:${i * .2}s"></span>`).join('');
+        document.addEventListener('click', e => {
+          const g = e.target.closest('[data-go]'); if (g) { stopSpeech(); show(g.dataset.go); return }
+          const c = e.target.closest('[data-cell]'); if (c) clickCell(c.dataset.cell);
         });
-
-        document.getElementById('library-grid').innerHTML = list.map((c) => `
-          <div class="surface-card" style="padding:18px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
-              <h3>${escapeHTML(c.name)}</h3>
-              <span class="pill">${c.syllables} คำ</span>
-            </div>
-            <p class="caption" style="color:var(--text); margin-bottom:6px;"><strong>ลักษณะบังคับ:</strong> ${escapeHTML(c.prosody)}</p>
-            <p class="caption"><strong>การนำไปใช้:</strong> ${escapeHTML(c.use)}</p>
-          </div>
-        `).join('') || `<div class="surface-card" style="grid-column:1/-1; text-align:center;"><p class="caption">ไม่พบฉันท์ที่ค้นหา</p></div>`;
+        $('brand').onclick = () => { stopSpeech(); show('home') };
+        $('back-btn').onclick = () => { stopSpeech(); show('home') };
+        $('search').oninput = renderLib;
+        $('start-btn').onclick = startGame;
+        $('restart-btn').onclick = () => { if (game.active && st.marks.size > 0 && !confirm('เริ่มเกมใหม่? กระดานปัจจุบันจะถูกล้าง')) return; startGame() };
+        $('next-btn').onclick = callNext;
+        $('replay-btn').onclick = speakLast;
+        $('speed-btn').onclick = () => { rateIdx = (rateIdx + 1) % RATES.length; $('speed-btn').textContent = RATES[rateIdx].l; speakLast() };
+        $('end-btn').onclick = endGame;
+        $('clear-btn').onclick = () => { st.marks = new Set(); st.bingo = false; save(); renderBoard(); toast('ล้างเครื่องหมายแล้ว') };
+        if (!load()) { st.board = randomBoard(); save() }
+        renderBoard(); renderCaller(); renderLib();
       }
-
-      /* ========================================================================
-         RPC ACTIONS
-         ======================================================================== */
-      async function ensureConnectedOrPrompt() {
-        if (state.sbConnected) return true;
-        const ok = await initSupabase();
-        if (!ok) {
-          openSupabaseSetupModal();
-          return false;
-        }
-        return true;
-      }
-
-      async function handleCreateRoom(e) {
-        e.preventDefault();
-        if (!(await ensureConnectedOrPrompt())) return;
-
-        const btn = document.getElementById('create-room-submit-btn');
-        btn.disabled = true;
-        try {
-          const settings = {
-            maxPlayers: Number(document.getElementById('create-max-players').value),
-            boardSize: Number(document.getElementById('create-board-size').value),
-            winCondition: document.getElementById('create-win-cond').value,
-            playMinutes: Number(document.getElementById('create-play-minutes').value),
-            autoCallSeconds: Number(document.getElementById('create-call-speed').value)
-          };
-          const { data, error } = await state.supabase.rpc('rpc_create_room', {
-            p_room_name: document.getElementById('create-room-name').value.trim(),
-            p_nickname: document.getElementById('create-nickname').value.trim(),
-            p_avatar: state.createAvatarId,
-            p_settings: settings
-          });
-          if (error) throw error;
-          state.me = data.player;
-          await subscribeToRoom(data.room);
-          showToast(`สร้างห้อง ${data.room.room_code} สำเร็จ!`, 'success');
-        } catch (err) {
-          showToast(err.message || 'สร้างห้องไม่สำเร็จ', 'danger');
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      async function handleJoinRoom(e) {
-        e.preventDefault();
-        if (!(await ensureConnectedOrPrompt())) return;
-
-        const btn = document.getElementById('join-room-submit-btn');
-        btn.disabled = true;
-        try {
-          const { data, error } = await state.supabase.rpc('rpc_join_room', {
-            p_room_code: document.getElementById('join-room-code').value.trim().toUpperCase(),
-            p_nickname: document.getElementById('join-nickname').value.trim(),
-            p_avatar: state.joinAvatarId
-          });
-          if (error) throw error;
-          state.me = data.player;
-          await subscribeToRoom(data.room);
-          showToast(data.reconnected ? 'กลับเข้าห้องเดิมเรียบร้อย' : 'เข้าร่วมห้องสำเร็จ!', 'success');
-        } catch (err) {
-          showToast(err.message || 'ไม่สามารถเข้าร่วมห้องได้', 'danger');
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      async function handleBoardCellClick(chantId) {
-        if (!state.room || !state.me) return;
-        if (state.room.status !== 'playing') {
-          showToast('เกมยังไม่เริ่มหรือกำลังหยุดชั่วคราว', 'warn');
-          return;
-        }
-        if (state.marks.has(chantId)) return;
-
-        const calledSet = new Set(state.calls.map((c) => c.chant_id));
-        if (!calledSet.has(chantId)) {
-          showToast('ชื่อฉันท์นี้ยังไม่ถูกประกาศ ไม่สามารถทำเครื่องหมายได้', 'danger');
-          return;
-        }
-
-        // Optimistic mark UI + server verification
-        state.marks.add(chantId);
-        renderGameRoom();
-
-        try {
-          const { data, error } = await state.supabase.rpc('rpc_mark_cell', {
-            p_room_id: state.room.id,
-            p_chant_id: chantId
-          });
-          if (error) throw error;
-          if (data?.won) {
-            showToast('BINGO! ยินดีด้วย คุณชนะการแข่งขัน!', 'success');
-          } else {
-            showToast('ทำเครื่องหมายสำเร็จ', 'success');
-          }
-          await refreshFullRoomState();
-        } catch (err) {
-          state.marks.delete(chantId);
-          renderGameRoom();
-          showToast(err.message || 'ไม่สามารถทำเครื่องหมายได้', 'danger');
-        }
-      }
-
-      /* ========================================================================
-         MODAL HELPERS
-         ======================================================================== */
-      function openModal(title, bodyHTML, wide = false) {
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-body').innerHTML = bodyHTML;
-        document.getElementById('modal-box').classList.toggle('wide', wide);
-        document.getElementById('app-modal').classList.add('open');
-      }
-
-      function closeModal() {
-        document.getElementById('app-modal').classList.remove('open');
-      }
-
-      /* ========================================================================
-         EVENT BINDINGS & BOOTSTRAP
-         ======================================================================== */
-      function bindEvents() {
-        document.getElementById('brand-home-btn').onclick = () => navigate('landing');
-        document.getElementById('backend-status-pill').onclick = openSupabaseSetupModal;
-        document.getElementById('open-setup-from-banner-btn').onclick = openSupabaseSetupModal;
-        document.getElementById('retry-supabase-btn').onclick = async () => {
-          const ok = await initSupabase();
-          showToast(ok ? 'เชื่อมต่อ Supabase Realtime สำเร็จ!' : 'ยังตั้งค่าบน Supabase Dashboard ไม่ครบ ดูรายละเอียดที่แบนเนอร์', ok ? 'success' : 'warn');
-        };
-        document.getElementById('footer-setup-btn').onclick = openSupabaseSetupModal;
-
-        document.getElementById('mobile-menu-btn').onclick = () => {
-          const open = document.getElementById('nav-links').classList.toggle('open');
-          document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(open));
-        };
-
-        document.getElementById('nav-sound-btn').onclick = () => {
-          state.voice.muted = !state.voice.muted;
-          localStorage.setItem(LOCAL_PREFS.SOUND_MUTED, String(state.voice.muted));
-          updateNavSoundIcon();
-          showToast(state.voice.muted ? 'ปิดเสียงประกาศแล้ว' : 'เปิดเสียงประกาศแล้ว');
-        };
-
-        document.addEventListener('click', (e) => {
-          const navBtn = e.target.closest('[data-nav], [data-nav-btn]');
-          if (navBtn) {
-            navigate(navBtn.dataset.nav || navBtn.dataset.navBtn);
-            return;
-          }
-          if (e.target.closest('[data-action="howto"]')) {
-            if (state.currentView !== 'landing') {
-              navigate('landing');
-              setTimeout(() => document.getElementById('how-to-play')?.scrollIntoView({ behavior: 'smooth' }), 140);
-            } else {
-              document.getElementById('how-to-play')?.scrollIntoView({ behavior: 'smooth' });
-            }
-            return;
-          }
-          const cAv = e.target.closest('[data-pick-create-av]');
-          if (cAv) { state.createAvatarId = cAv.dataset.pickCreateAv; renderCreateView(); return; }
-          const jAv = e.target.closest('[data-pick-join-av]');
-          if (jAv) { state.joinAvatarId = jAv.dataset.pickJoinAv; renderJoinView(); return; }
-          const libF = e.target.closest('[data-lib-f]');
-          if (libF) { state.libraryFilter = libF.dataset.libF; renderLibraryView(); return; }
-
-          const cell = e.target.closest('[data-board-chant]');
-          if (cell) { handleBoardCellClick(cell.dataset.boardChant); return; }
-        });
-
-        document.getElementById('library-search').oninput = (e) => {
-          state.libraryQuery = e.target.value;
-          renderLibraryView();
-        };
-
-        document.getElementById('create-room-form').onsubmit = handleCreateRoom;
-        document.getElementById('join-room-form').onsubmit = handleJoinRoom;
-
-        // Waiting Room Actions
-        document.getElementById('copy-room-code-btn').onclick = async () => {
-          if (!state.room) return;
-          await navigator.clipboard.writeText(state.room.room_code).catch(() => { });
-          showToast('คัดลอกรหัสห้องแล้ว', 'success');
-        };
-        document.getElementById('copy-room-link-btn').onclick = async () => {
-          if (!state.room) return;
-          const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(state.room.room_code)}`;
-          await navigator.clipboard.writeText(url).catch(() => { });
-          showToast('คัดลอกลิงก์ชวนเพื่อนแล้ว', 'success');
-        };
-        document.getElementById('wait-unlock-audio-btn').onclick = unlockSpeechAudio;
-        document.getElementById('game-unlock-audio-btn').onclick = unlockSpeechAudio;
-
-        document.getElementById('wait-toggle-ready-btn').onclick = async () => {
-          if (!state.room || !state.me) return;
-          const { error } = await state.supabase.rpc('rpc_toggle_ready', { p_room_id: state.room.id, p_ready: !state.me.is_ready });
-          if (error) showToast(error.message, 'danger');
-          else await refreshFullRoomState();
-        };
-
-        document.getElementById('wait-start-game-btn').onclick = async () => {
-          if (!state.room) return;
-          const btn = document.getElementById('wait-start-game-btn');
-          btn.disabled = true;
-          const { error } = await state.supabase.rpc('rpc_start_game', { p_room_id: state.room.id });
-          btn.disabled = false;
-          if (error) showToast(error.message, 'danger');
-        };
-
-        const leaveHandler = async () => {
-          if (state.room && state.supabase) {
-            await state.supabase.rpc('rpc_leave_room', { p_room_id: state.room.id });
-          }
-          teardownRoomSession();
-          navigate('landing');
-        };
-        document.getElementById('wait-leave-btn').onclick = leaveHandler;
-        document.getElementById('game-leave-btn').onclick = leaveHandler;
-
-        const claimHostHandler = async () => {
-          if (!state.room) return;
-          const { error } = await state.supabase.rpc('rpc_claim_host_if_offline', { p_room_id: state.room.id });
-          if (error) showToast(error.message, 'danger');
-          else { showToast('คุณได้รับสิทธิ์เป็น Host แล้ว', 'success'); await refreshFullRoomState(); }
-        };
-        document.getElementById('wait-claim-host-btn').onclick = claimHostHandler;
-        document.getElementById('game-claim-host-btn').onclick = claimHostHandler;
-
-        // Voice Controls
-        document.getElementById('voice-replay-btn').onclick = () => {
-          const latest = state.calls[state.calls.length - 1];
-          const ch = latest ? CHANTS_19.find((c) => c.id === latest.chant_id) : null;
-          if (latest && ch) announceChantVoice(latest.call_order, ch.name, true);
-        };
-        document.getElementById('voice-mute-btn').onclick = () => {
-          state.voice.muted = !state.voice.muted;
-          localStorage.setItem(LOCAL_PREFS.SOUND_MUTED, String(state.voice.muted));
-          updateNavSoundIcon();
-        };
-        document.getElementById('voice-rate').oninput = (e) => {
-          state.voice.rate = Number(e.target.value);
-          localStorage.setItem(LOCAL_PREFS.VOICE_RATE, String(state.voice.rate));
-          document.getElementById('voice-rate-val').textContent = state.voice.rate.toFixed(2);
-        };
-        document.getElementById('voice-vol').oninput = (e) => {
-          state.voice.vol = Number(e.target.value);
-          localStorage.setItem(LOCAL_PREFS.VOICE_VOL, String(state.voice.vol));
-          document.getElementById('voice-vol-val').textContent = Math.round(state.voice.vol * 100);
-        };
-        document.getElementById('voice-select').onchange = (e) => {
-          state.voice.uri = e.target.value;
-          localStorage.setItem(LOCAL_PREFS.VOICE_URI, state.voice.uri);
-        };
-
-        // Host Caller Controls
-        document.getElementById('host-next-call-btn').onclick = async () => {
-          if (!state.room) return;
-          const { data, error } = await state.supabase.rpc('rpc_call_next_chant', { p_room_id: state.room.id, p_force_manual: true });
-          if (error) showToast(error.message, 'danger');
-          else if (data?.exhausted) showToast('ประกาศครบทั้ง 19 ชนิดแล้ว', 'warn');
-        };
-        document.getElementById('host-repeat-call-btn').onclick = () => {
-          const latest = state.calls[state.calls.length - 1];
-          const ch = latest ? CHANTS_19.find((c) => c.id === latest.chant_id) : null;
-          if (latest && ch) announceChantVoice(latest.call_order, ch.name, true);
-        };
-        document.getElementById('host-pause-btn').onclick = async () => {
-          if (!state.room) return;
-          const willPause = state.room.status === 'playing';
-          const { error } = await state.supabase.rpc('rpc_update_caller_settings', {
-            p_room_id: state.room.id,
-            p_auto_enabled: Boolean(state.room.auto_call_enabled),
-            p_interval_sec: state.room.auto_call_interval_sec || 15,
-            p_paused: willPause
-          });
-          if (error) showToast(error.message, 'danger');
-        };
-        document.getElementById('host-autocall-toggle').onchange = async (e) => {
-          if (!state.room) return;
-          const sec = Number(document.getElementById('host-autocall-sec').value);
-          await state.supabase.rpc('rpc_update_caller_settings', {
-            p_room_id: state.room.id,
-            p_auto_enabled: e.target.checked,
-            p_interval_sec: sec
-          });
-        };
-        document.getElementById('host-autocall-sec').onchange = async (e) => {
-          if (!state.room) return;
-          await state.supabase.rpc('rpc_update_caller_settings', {
-            p_room_id: state.room.id,
-            p_auto_enabled: document.getElementById('host-autocall-toggle').checked,
-            p_interval_sec: Number(e.target.value)
-          });
-        };
-        document.getElementById('host-end-game-btn').onclick = async () => {
-          if (!state.room) return;
-          const { error } = await state.supabase.rpc('rpc_end_game', { p_room_id: state.room.id });
-          if (error) showToast(error.message, 'danger');
-        };
-        document.getElementById('result-play-again-btn').onclick = async () => {
-          if (!state.room) return;
-          const { error } = await state.supabase.rpc('rpc_play_again', { p_room_id: state.room.id });
-          if (error) showToast(error.message, 'danger');
-        };
-
-        // Reconnect Banner
-        document.getElementById('reconnect-now-btn').onclick = async () => {
-          const code = localStorage.getItem(LOCAL_PREFS.LAST_ROOM);
-          if (!code || !(await ensureConnectedOrPrompt())) return;
-          const { data, error } = await state.supabase.rpc('rpc_reconnect_room', { p_room_code: code });
-          if (error) {
-            localStorage.removeItem(LOCAL_PREFS.LAST_ROOM);
-            document.getElementById('reconnect-banner').classList.add('hidden');
-            showToast('ไม่สามารถกลับเข้าห้องเดิมได้: ' + error.message, 'warn');
-            return;
-          }
-          document.getElementById('reconnect-banner').classList.add('hidden');
-          state.me = data.player;
-          await subscribeToRoom(data.room);
-        };
-        document.getElementById('reconnect-dismiss-btn').onclick = () => {
-          localStorage.removeItem(LOCAL_PREFS.LAST_ROOM);
-          document.getElementById('reconnect-banner').classList.add('hidden');
-        };
-
-        // Modal Close
-        document.getElementById('modal-close-btn').onclick = closeModal;
-        document.getElementById('app-modal').onclick = (e) => { if (e.target.id === 'app-modal') closeModal(); };
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-        window.addEventListener('beforeunload', () => {
-          if (state.supabase && state.room) {
-            state.supabase.rpc('rpc_heartbeat', { p_room_id: state.room.id, p_connected: false });
-          }
-        });
-      }
-
-      async function bootstrap() {
-        updateNavSoundIcon();
-        document.getElementById('voice-rate').value = String(state.voice.rate);
-        document.getElementById('voice-rate-val').textContent = state.voice.rate.toFixed(2);
-        document.getElementById('voice-vol').value = String(state.voice.vol);
-        document.getElementById('voice-vol-val').textContent = Math.round(state.voice.vol * 100);
-
-        if ('speechSynthesis' in window) {
-          loadThaiVoices();
-          window.speechSynthesis.onvoiceschanged = loadThaiVoices;
-        }
-
-        bindEvents();
-        renderLanding();
-        await initSupabase();
-
-        // Check ?room=SMP-XXXXX URL param
-        const params = new URLSearchParams(location.search);
-        const qrRoom = params.get('room');
-        if (qrRoom) {
-          document.getElementById('join-room-code').value = qrRoom.toUpperCase();
-          navigate('join');
-        } else {
-          const lastRoom = localStorage.getItem(LOCAL_PREFS.LAST_ROOM);
-          if (lastRoom && state.sbConnected) {
-            document.getElementById('reconnect-room-code').textContent = lastRoom;
-            document.getElementById('reconnect-banner').classList.remove('hidden');
-          }
-        }
-      }
-
-      bootstrap();
+      init();
     })();
   </script>
 </body>
