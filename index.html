@@ -1210,12 +1210,13 @@
     <!-- Connection Warning / Reconnect Prompt -->
     <div id="global-supabase-banner" class="alert-banner warn hidden" style="margin-top:18px;">
       <div>
-        <strong class="font-head">ยังไม่ได้เชื่อมต่อ Supabase Realtime Backend</strong>
-        <div class="caption" style="color:inherit;">กรุณาตั้งค่า Supabase URL และ Publishable Key พร้อมรัน SQL Setup
-          เพื่อเปิดใช้งานการเล่นออนไลน์หลายอุปกรณ์</div>
+        <strong class="font-head" id="global-supabase-banner-title">กำลังตรวจสอบการเชื่อมต่อ Supabase Realtime Backend</strong>
+        <div class="caption" id="global-supabase-banner-desc" style="color:inherit;"></div>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" id="open-setup-from-banner-btn">ตั้งค่า Supabase &amp; ดู
-        SQL</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="retry-supabase-btn">ตรวจสอบอีกครั้ง</button>
+        <button type="button" class="btn btn-primary btn-sm" id="open-setup-from-banner-btn">ดู SQL &amp; วิธีตั้งค่า</button>
+      </div>
     </div>
 
     <div id="reconnect-banner" class="alert-banner ok hidden" style="margin-top:18px;">
@@ -2763,11 +2764,15 @@ $$;`;
         const { url, key } = getSavedSupabaseCreds();
         const pill = document.getElementById('backend-status-pill');
         const banner = document.getElementById('global-supabase-banner');
+        const bTitle = document.getElementById('global-supabase-banner-title');
+        const bDesc = document.getElementById('global-supabase-banner-desc');
 
         if (!url || !key || typeof window.supabase === 'undefined') {
           state.sbConnected = false;
           pill.textContent = 'Supabase: ยังไม่ตั้งค่า';
           pill.className = 'pill pill-yellow';
+          if (bTitle) bTitle.textContent = 'ยังไม่ได้ตั้งค่า Supabase URL และ Publishable Key';
+          if (bDesc) bDesc.textContent = 'กดปุ่ม "ดู SQL & วิธีตั้งค่า" เพื่อกรอก URL/Key และรันสคริปต์ SQL';
           banner.classList.remove('hidden');
           return false;
         }
@@ -2777,19 +2782,46 @@ $$;`;
             realtime: { params: { eventsPerSecond: 10 } }
           });
 
-          // Ensure Anonymous Auth session
+          const missingSteps = [];
+
+          // 1. Check Anonymous Auth
           const { data: sessionData } = await state.supabase.auth.getSession();
           if (sessionData?.session?.user) {
             state.authUid = sessionData.session.user.id;
           } else {
             const { data: anonData, error: anonErr } = await state.supabase.auth.signInAnonymously();
-            if (anonErr) throw anonErr;
-            state.authUid = anonData.user.id;
+            if (anonErr) {
+              const msg = String(anonErr.message || anonErr.code || '');
+              if (msg.includes('anonymous') || anonErr.status === 422) {
+                missingSteps.push('เปิดใช้งาน Anonymous Sign-Ins (Supabase > Authentication > Providers > Anonymous)');
+              } else {
+                missingSteps.push('Anonymous Auth: ' + msg);
+              }
+            } else {
+              state.authUid = anonData.user.id;
+            }
           }
 
-          // Quick schema check on chants table
+          // 2. Check Schema (chants table)
           const { error: pingErr } = await state.supabase.from('chants').select('id').limit(1);
-          if (pingErr) throw pingErr;
+          if (pingErr) {
+            const pMsg = String(pingErr.message || pingErr.code || '');
+            if (pMsg.includes('chants') || pingErr.code === 'PGRST205' || pingErr.code === '42P01') {
+              missingSteps.push('รัน SQL Setup ใน Supabase > SQL Editor เพื่อสร้างตารางและฟังก์ชันเกม');
+            } else {
+              missingSteps.push('Database: ' + pMsg);
+            }
+          }
+
+          if (missingSteps.length > 0) {
+            state.sbConnected = false;
+            pill.textContent = 'Supabase: รอตั้งค่า Dashboard';
+            pill.className = 'pill pill-yellow';
+            if (bTitle) bTitle.textContent = 'เชื่อมต่อ Supabase URL & Key แล้ว — เหลือตั้งค่าบน Supabase Dashboard:';
+            if (bDesc) bDesc.textContent = missingSteps.map((s, i) => `${i + 1}) ${s}`).join('  •  ');
+            banner.classList.remove('hidden');
+            return false;
+          }
 
           state.sbConnected = true;
           pill.textContent = 'Supabase: เชื่อมต่อแล้ว';
@@ -2799,8 +2831,10 @@ $$;`;
         } catch (err) {
           console.error('Supabase init error:', err);
           state.sbConnected = false;
-          pill.textContent = 'Supabase: ผิดพลาด';
+          pill.textContent = 'Supabase: เชื่อมต่อไม่สำเร็จ';
           pill.className = 'pill pill-danger';
+          if (bTitle) bTitle.textContent = 'ไม่สามารถเชื่อมต่อ Supabase ได้';
+          if (bDesc) bDesc.textContent = err?.message || 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตหรือค่า URL/Key';
           banner.classList.remove('hidden');
           return false;
         }
@@ -3495,6 +3529,10 @@ $$;`;
         document.getElementById('brand-home-btn').onclick = () => navigate('landing');
         document.getElementById('backend-status-pill').onclick = openSupabaseSetupModal;
         document.getElementById('open-setup-from-banner-btn').onclick = openSupabaseSetupModal;
+        document.getElementById('retry-supabase-btn').onclick = async () => {
+          const ok = await initSupabase();
+          showToast(ok ? 'เชื่อมต่อ Supabase Realtime สำเร็จ!' : 'ยังตั้งค่าบน Supabase Dashboard ไม่ครบ ดูรายละเอียดที่แบนเนอร์', ok ? 'success' : 'warn');
+        };
         document.getElementById('footer-setup-btn').onclick = openSupabaseSetupModal;
 
         document.getElementById('mobile-menu-btn').onclick = () => {
